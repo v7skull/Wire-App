@@ -269,7 +269,16 @@ code{font-family:var(--mono);font-size:13px;background:var(--surface);border:1px
 .order ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .order .olink{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:28px 46px 70px minmax(0,1fr);gap:8px;align-items:center;width:100%;padding:6px 8px;border-radius:8px;font-size:13px}
 .order .olink:hover,.order .olink:focus-visible{background:var(--surface);outline:1px solid var(--line)}
-.order .ot{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.order .ot{min-width:0;overflow-wrap:anywhere;line-height:1.3}
+.upd{display:inline-block;margin:0 6px 0 0;padding:1px 6px;border-radius:6px;background:var(--claude);color:#111;font:700 10px/1.5 var(--mono);letter-spacing:.04em;vertical-align:middle}
+.wstate{margin:6px 0 2px;padding:6px 10px;border-radius:8px;font-size:13px;border:1px solid var(--line);background:var(--bg)}
+.wstate.ws-todo{border-color:#e5a64a}.wstate.ws-rev{border-color:#7fb4e6}.wstate.ws-done{border-color:#59c27a}
+.rd blockquote.clip{max-height:9.2em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.rd .more{all:unset;cursor:pointer;font-size:13px;color:var(--claude);text-decoration:underline;margin:2px 0 8px;display:inline-block}
+.rd.wait .row .go{background:transparent;color:var(--muted);border:1px dashed var(--line)}
+.newsbar{position:fixed;left:12px;right:12px;top:12px;z-index:90;max-width:560px;margin:0 auto;background:var(--surface);color:var(--ink);border:2px solid var(--claude);border-radius:12px;padding:12px 14px;display:grid;gap:4px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.newsbar b{font:700 13px var(--mono);color:var(--claude);text-transform:uppercase;letter-spacing:.05em}
+.newsbar button{justify-self:end;margin-top:4px}
 .order .ow{font:600 12px var(--mono);color:var(--muted)}
 .order li.t-wait,.order li.t-pc{opacity:.6}
 .num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--claude);color:var(--bg);font:700 12px var(--mono)}
@@ -497,7 +506,7 @@ h2::before{width:5px;height:1.15em;box-shadow:0 0 10px -1px var(--sec)}
   .list li{flex-direction:column;gap:4px}
   .list li .pill{align-self:flex-start}
   .list li span.t{line-height:1.45}
-  .ptabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;
+  .ptabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;
     padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));
     background:var(--bg);border-top:1px solid var(--line)}
   .ptabs button{appearance:none;border:0;background:none;color:var(--muted);font:600 12px/1.1 var(--sans,system-ui);padding:8px 2px 6px;border-radius:10px;display:grid;justify-items:center;gap:4px;position:relative;min-height:48px}
@@ -577,7 +586,7 @@ h2::before{width:5px;height:1.15em;box-shadow:0 0 10px -1px var(--sec)}
 </style>
 
 
-<script>/*build*/const WIRE_BUILD='20261126123718';
+<script>/*build*/const WIRE_BUILD='20261208221543';
 (function(){try{const k='wire.reloadedFor';fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/WIRE_BUILD='(\d+)'/);if(m&&m[1]!==WIRE_BUILD&&sessionStorage.getItem(k)!==m[1]){sessionStorage.setItem(k,m[1]);location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}catch{}})();</script>
 </head>
 <body>
@@ -787,8 +796,9 @@ let token = store.get('wire.token', '');
 // Pairing: a QR from another device opens this page with #t=<token>. The fragment is never sent to any server; it is saved locally and removed from the address bar at once.
 (function(){try{const m=location.hash.match(/^#t=([A-Za-z0-9_]+)$/);if(m){token=m[1];store.set('wire.token',token);history.replaceState(null,'',location.pathname+location.search)}}catch{}})();
 let commitCache = store.get('wire.commits', {}); // sha -> {files, added}
-let lastHead = '';
+let lastHead = '', hubHead = '';
 let DATA = null;
+const ETAGS = new Map(); let API_CALLS = 0;
 
 const fmtDay = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/Puerto_Rico' });
 const fmtTime = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Puerto_Rico' });
@@ -800,14 +810,18 @@ async function gh(path, raw, bust) {
   // Separate cache keys for raw vs JSON: some caches ignore Accept, so a JSON request could get raw text (Kevin, Nov 10).
   let url = path.startsWith('http') ? path : API + path;
   if (!path.startsWith('http')) url += (url.includes('?') ? '&' : '?') + 'as=' + (raw ? 'raw' : 'json') + (bust ? '&t=' + Date.now() : '');
-  const r = await fetch(url, {
-    headers: { Authorization: 'Bearer ' + token, Accept: raw ? 'application/vnd.github.raw' : 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
-    cache: 'no-store'
-  });
+  const ck = (raw ? 'R ' : 'J ') + url.replace(/[?&]t=\d+/, ''), hit = bust ? null : ETAGS.get(ck);
+  const hd = { Authorization: 'Bearer ' + token, Accept: raw ? 'application/vnd.github.raw' : 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+  if (hit) hd['If-None-Match'] = hit.etag; // a 304 answer doesn't count against GitHub's 5,000-an-hour limit
+  const r = await fetch(url, { headers: hd, cache: 'no-store' });
+  API_CALLS++;
+  if (r.status === 304 && hit) return raw ? hit.body : JSON.parse(hit.body);
+  if ((r.status === 403 || r.status === 429) && (r.headers.get('x-ratelimit-remaining') === '0' || r.headers.get('retry-after'))) { const reset = +r.headers.get('x-ratelimit-reset') || 0; const e = new Error('rate'); e.reset = reset ? new Date(reset * 1000) : null; throw e; }
   if (r.status === 401 || r.status === 403 || r.status === 404) { const e = new Error(r.status === 404 ? 'not-found' : 'auth'); e.status = r.status; throw e; }
   if (!r.ok) throw new Error('HTTP ' + r.status);
-  if (raw) return r.text();
-  const body = await r.text();
+  const body = await r.text(); const et = r.headers.get('etag');
+  if (et) { ETAGS.set(ck, { etag: et, body }); if (ETAGS.size > 600) ETAGS.delete(ETAGS.keys().next().value); }
+  if (raw) return body;
   try { return JSON.parse(body); } catch (e) { if (!bust) return gh(path, raw, true); throw new Error('GitHub sent an unexpected reply; try again'); }
 }
 
@@ -841,8 +855,8 @@ async function commitDetail(sha) {
 const KREPO='https://api.github.com/repos/'+OWNER+'/Kortana';let codexNote='';
 async function loadCodex(){const out=[],seen=new Set();let denied=0;
   // Codex-K: every Kortana branch. Codex-J: only jackie-source branches named codex/* (R2 also commits there).
-  for(const [repo,label,only,sub] of [['Kortana','Kortana',null,'Codex-K'],['jackie-source','Jackie','codex/','Codex-J'],['kevin-products','Products',null,'Codex-P'],['jackie-source','Claude-J','claude/','Claude-J']]){
-    try{const base='https://api.github.com/repos/'+OWNER+'/'+repo;let br=await gh(base+'/branches?per_page=50');if(only)br=br.filter(b=>b.name.startsWith(only));
+  for(const [repo,label,only,sub] of [['Kortana','Kortana',null,'Codex-K'],['jackie-source','Jackie','codex/','Codex-J'],['kevin-products','Products',null,'Codex-P'],['jackie-source','Claude-J','claude/','Claude-J'],['brightorbit-web-apps','Apps','claude/','Claude-F']]){
+    try{const base='https://api.github.com/repos/'+OWNER+'/'+repo;let br=await gh(base+'/branches?per_page=100');if(only)br=br.filter(b=>b.name.startsWith(only));
       const lists=await Promise.all(br.map(b=>gh(base+'/commits?sha='+encodeURIComponent(b.name)+'&per_page=15').then(cs=>cs.map(c=>[b.name,c])).catch(()=>[])));
       for(const [bn,c] of lists.flat()){if(seen.has(c.sha))continue;seen.add(c.sha);const t=c.commit.message.split('\n')[0];
         out.push({actor:'Codex',sub,kind:'code',t:c.commit.author.date,title:label+': '+t,detail:t+'  ·  '+repo+' branch '+bn,links:[{label:'view commit',href:'https://github.com/'+OWNER+'/'+repo+'/commit/'+c.sha}]})}}
@@ -850,14 +864,14 @@ async function loadCodex(){const out=[],seen=new Set();let denied=0;
   codexNote=denied?'To see all Codex work here, give your Wire token read access to the Kortana and jackie-source repos.':'';return out}
 async function load() {
   const commits = await gh('/commits?sha=main&per_page=100');
-  const head = commits[0] && commits[0].sha;
+  const head = commits[0] && commits[0].sha; hubHead = head || hubHead;
   const [statusMd, inboxMd, tasksMd, cinboxMd, needsMd, testMd, blockMd, duetMd] = await Promise.all([gh('/contents/STATUS.md?ref=main', true).catch(() => ''), gh('/contents/INBOX-R2.md?ref=main', true).catch(() => ''), gh('/contents/TASKS.md?ref=main', true).catch(() => ''), gh('/contents/INBOX-CLAUDE.md?ref=main', true).catch(() => ''), gh('/contents/NEEDS-KEVIN.md?ref=main', true).catch(() => ''), gh('/contents/TESTING.md?ref=main', true).catch(() => ''), gh('/contents/BLOCKERS.md?ref=main', true).catch(() => ''), gh('/contents/duet/LOG.md?ref=main', true).catch(() => '')]);
   const events = [];
   for (const c of commits) {
     const subj = c.commit.message.split('\n')[0];
     const when = c.commit.author.date;
     const m = subj.match(/^Merge pull request #(\d+)/);
-    if (m) { events.push({ actor: 'Kevin', kind: 'merge', t: when, title: 'Merged pull request #' + m[1], links: [] }); continue; }
+    if (m) { events.push({ actor: 'Kevin', kind: 'merge', t: when, title: 'Merged pull request #' + m[1], links: [], sha: c.sha }); continue; }
     if (c.parents.length > 1) continue;
     const { files, added } = await commitDetail(c.sha);
     let actor = c.commit.author.name === 'Claude' ? 'Claude' : 'R2', relayed = false, detail = '', links = [];
@@ -871,7 +885,7 @@ async function load() {
     }
     if (!links.length) for (const f of files) if (/^(reports|reviews|briefs|decisions)\//.test(f)) links.push({ label: f.split('/').pop().replace('.md', ''), href: BLOB + f });
     const kind = files.length === 1 && files[0] === 'STATUS.md' ? 'status' : files.some(f => f.startsWith('reviews/')) ? 'review' : files.some(f => f.startsWith('reports/')) ? 'report' : files.some(f => f.startsWith('briefs/')) ? 'brief' : files.some(f => f.startsWith('decisions/')) ? 'decision' : files.includes('INBOX-R2.md') ? 'inbox' : 'update';
-    events.push({ actor, relayed, kind, t: when, title: subj, detail, links: links.slice(0, 3), files });
+    events.push({ actor, relayed, kind, t: when, title: subj, detail, links: links.slice(0, 3), files, sha: c.sha });
   }
   const cx = await loadCodex(); for (const e of cx) events.push(e);
   events.sort((a, b) => b.t.localeCompare(a.t));
@@ -1194,8 +1208,9 @@ async function refresh(first) {
     setConn('busy', first ? (Object.keys(commitCache||{}).length<20?'First load on this device: reading the hub history, about a minute…':'Loading from GitHub…') : document.getElementById('stamp').textContent);
     const changed = await load();
     renderTop(); if (changed || first) renderFeed(); setBadge();
-    setConn('ok', 'Live · checked ' + fmtTime.format(new Date()) + ' · refreshes every minute');
+    setConn('ok', 'Live · checked ' + fmtTime.format(new Date()) + ' · updates within 20 seconds of any change');
   } catch (e) {
+    if (e.message === 'rate') { setConn('err', 'GitHub says slow down' + (e.reset ? ': back at ' + fmtTime.format(e.reset) : '') + ' · last data shown'); return; }
     if (e.message === 'auth' || e.message === 'not-found') { showSetup('GitHub refused the token (' + e.status + '). Check that it has read access to ' + OWNER + '/' + REPO + ', or create a new one.'); return; }
     setConn('err', 'Offline · last data shown · retrying in a minute (' + e.message + ')');
   }
@@ -1529,7 +1544,7 @@ document.querySelectorAll('#donep [data-day]').forEach(b=>b.addEventListener('cl
 function parseReady(md){if(!/^## Ready to send\s*$/m.test(md))return [];const out=section(md,'Ready to send').split('\n').filter(l=>l.startsWith('- **')).map((l,ix)=>{const m=l.slice(2).match(/^\*\*(.+?)\*\*\s*[—–-]\s*(.*)$/);if(!m)return null;const tg=(m[1].match(/\[(chat|codex|art|duet)\]\s*$/i)||[])[1];let chat=tg?(/codex/i.test(tg)?'Codex':/art/i.test(tg)?'Art':/duet/i.test(tg)?'Duet':'R2'):null;if(chat==='Codex'){const t1=m[1];chat=/Claude-F/i.test(t1)?'Claude-F':/Claude-J/i.test(t1)?'Claude-J':/Codex-P|Products/i.test(t1)?'Codex-P':/Codex-J|Jackie/i.test(t1)?'Codex-J':'Codex-K'}
   let title=m[1].replace(/\s*\[(chat|codex|art|duet)\]\s*$/i,'');const o=title.match(/^(\d+)\s+(NOW|NEXT|WAIT|PC)\b\s*(?:\(([^)]*)\))?\s*·\s*/i);let n=null,tier=null,when=null;if(o){n=+o[1];tier=o[2].toUpperCase();when=o[3]||null;title=title.slice(o[0].length)}
   return {raw:l,chat,title,n,tier,when,ix,text:m[2].split(' // ').join('\n').trim()}}).filter(Boolean);
-  return out.sort((a,b)=>(a.n==null)-(b.n==null)||(a.n??0)-(b.n??0)||a.ix-b.ix)}
+  const TR={NOW:0,PC:1,NEXT:2,WAIT:3};return out.sort((a,b)=>(TR[a.tier]??4)-(TR[b.tier]??4)||(a.n==null)-(b.n==null)||(a.n??0)-(b.n??0)||a.ix-b.ix)}
 
 // ---- Alerts: tell Kevin when a Codex chat has new work ("check the hub") ----
 let seenReady=null;function readyAlerts(){if(!DATA)return;const cx=(DATA.approvals||[]).map(a=>({raw:a.raw,chat:a.who+': '+a.what.slice(0,60)}));
@@ -1545,21 +1560,34 @@ function alertButton(){const note=document.getElementById('alertnote');if(!note)
   if(Notification.permission==='granted'){note.textContent='Alerts are on while the Wire is open or running in the background.';return}
   const b=el('button','chip','Turn on alerts for new Codex work');b.type='button';b.addEventListener('click',async()=>{try{await Notification.requestPermission()}catch{}alertButton()});note.append(b)}
 let readyKey='';
-function renderReady(){if(!DATA)return;readyAlerts();alertButton();const items=DATA.ready||[];const key=items.map(i=>i.raw).join('\n');if(key===readyKey)return;readyKey=key;
+// What a WAIT line is waiting on, worked out live from the hub: not sent yet / being worked on / delivered / reviewed.
+function waitState(it){const m=(it.when||'').match(/#(\d+)/);if(!m||it.tier!=='WAIT')return null;const n=m[1],re=new RegExp('#'+n+'\\b');
+  if((DATA.ready||[]).some(r=>String(r.n)===n))return {cls:'ws-todo',txt:'#'+n+' is still on your list: send it first'};
+  const ev=DATA.events||[];const di=ev.findIndex(e=>/\[for-claude\]/.test(e.title||'')&&re.test(e.title));
+  if(di<0)return {cls:'ws-work',txt:'#'+n+' was sent: its chat is working on it'};
+  const ci=ev.findIndex(e=>e.actor==='Claude'&&re.test(e.title||''));
+  if(ci>=0&&ci<di)return {cls:'ws-done',txt:'#'+n+' was delivered and Claude reviewed it: this line updates next'};
+  return {cls:'ws-rev',txt:'#'+n+' was delivered: Claude is reviewing it'}}
+const hashTxt=t=>{let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h};
+let readySeen=(()=>{try{return JSON.parse(localStorage.getItem('wire.readySeen')||'{}')}catch{return {}}})();
+function markSeen(it){if(it.n==null)return;readySeen[it.n]=hashTxt(it.raw);try{localStorage.setItem('wire.readySeen',JSON.stringify(readySeen))}catch{}const c=document.querySelector('#rd-'+it._k+' .upd');if(c)c.remove()}
+function isUpdated(it){if(it.n==null)return false;const h=hashTxt(it.raw);if(!(it.n in readySeen)){readySeen[it.n]=h;try{localStorage.setItem('wire.readySeen',JSON.stringify(readySeen))}catch{}return false}return readySeen[it.n]!==h}
+function renderReady(){if(!DATA)return;readyAlerts();alertButton();const items=DATA.ready||[];const key=hubHead+'\n'+items.map(i=>i.raw).join('\n');if(key===readyKey)return;readyKey=key;
   const p=document.getElementById('readyp');p.hidden=!items.length;const box=document.getElementById('readylist');box.replaceChildren();
   const whoOf=it=>it.chat==='Art'?'Art chat':it.chat==='Duet'?'Duet':it.chat==='R2'?'R2':it.chat||'R2';
   if(items.some(i=>i.n!=null)){const ov=el('div','order');ov.append(el('div','oh','Send in this order'));const ol=el('ol');
     items.forEach((it,k)=>{const li=el('li',it.tier?'t-'+it.tier.toLowerCase():null);const a=el('button','olink');a.type='button';
-      a.append(el('span','num',it.n!=null?String(it.n):'·'),el('span','tier',it.tier||''),el('span','ow',whoOf(it)),el('span','ot',it.title.replace(/^(R2|Codex-[KJP]|Claude-[JF]|Art chat|Duet)\s*:\s*/i,'')));
+      const otx=el('span','ot',it.title.replace(/^(R2|Codex-[KJP]|Claude-[JF]|Art chat|Duet)\s*:\s*/i,''));if(isUpdated(it))otx.prepend(el('span','upd','UPDATED'));a.append(el('span','num',it.n!=null?String(it.n):'·'),el('span','tier',it.tier||''),el('span','ow',whoOf(it)),otx);
       a.addEventListener('click',()=>document.getElementById('rd-'+k)?.scrollIntoView({block:'start',behavior:'smooth'}));li.append(a);ol.append(li)});
     ov.append(ol,el('p','note','NOW: send these, top to bottom. Different chats can run at the same time. NEXT: after the NOW ones. WAIT: don\'t send yet (it says what it waits for). PC: when you\'re at your PC.'));box.append(ov)}
   items.forEach((it,k)=>it._k=k);
   for(const it of items){const d=el('div','rd'+(it.tier==='WAIT'?' wait':''));d.id='rd-'+it._k;
-    if(it.n!=null){const b=el('div','step');b.append(el('span','num',String(it.n)),el('span','tier t-'+(it.tier||'').toLowerCase(),it.tier||''));if(it.when)b.append(el('span','when',(it.tier==='WAIT'?'Wait for: ':'')+it.when));d.append(b)}
-    d.append(el('div','q',it.title),el('blockquote',null,it.text));const row=el('div','row');const st=el('span','note');
+    if(it.n!=null){const b=el('div','step');b.append(el('span','num',String(it.n)),el('span','tier t-'+(it.tier||'').toLowerCase(),it.tier||''));if(it.when)b.append(el('span','when',(it.tier==='WAIT'?'Wait for: ':'')+it.when));if(isUpdated(it))b.append(el('span','upd','UPDATED since you last copied it'));d.append(b);const ws=waitState(it);if(ws)d.append(el('div','wstate '+ws.cls,ws.txt))}
+    d.addEventListener('click',e=>{if(e.target.closest('button'))markSeen(it)});
+    const bq=el('blockquote',it.text.length>420?'clip':null,it.text);d.append(el('div','q',it.title),bq);if(it.text.length>420){const tg=el('button','more','Show the full message');tg.type='button';tg.addEventListener('click',e=>{e.stopPropagation();const o=bq.classList.toggle('clip');tg.textContent=o?'Show the full message':'Show less'});d.append(tg)}const row=el('div','row');const st=el('span','note');
     if(it.chat==='Art'||it.chat==='Duet'){const isD=it.chat==='Duet';const nm=isD?'Duet':'the art chat';d.insertBefore(el('div','for '+(isD?'Claude':'Art'),isD?'For Claude Duet (always-on agent)':'For the art chat (ChatGPT images)'),d.querySelector('.q'));d.append(el('div','note',isD?'Paste this in Claude Duet, then tap Done.':'Paste this in the art chat. Save the image, then tap Done.'));
       const cp=el('button','go',isD?'Copy for Duet':'Copy for the art chat');cp.type='button';cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(it.text);st.textContent='Copied. Paste it in '+nm+', then tap Done.'}catch{st.textContent='Select the text above and copy it.'}});
-      const dn=el('button',null,'Done, I sent it');dn.type='button';dn.addEventListener('click',async()=>{dn.disabled=true;try{await withRetry(async()=>{const f=await getFile('STATUS.md');const ls=f.text.split('\n');const k=ls.indexOf(it.raw);if(k<0)return;ls.splice(k,1);await putFile('STATUS.md',ls.join('\n'),f.sha,'[kevin-done] Sent in '+(isD?'Duet':'Art')+' chat: '+it.title.slice(0,70))});st.textContent='Marked as sent.';setTimeout(()=>refresh(false),1500)}catch(e){dn.disabled=false;st.textContent='Could not save ('+e.message+').'}});
+      const dn=el('button',null,'Done, I sent it');dn.type='button';dn.addEventListener('click',async()=>{dn.disabled=true;try{await withRetry(async()=>{const f=await getFile('STATUS.md');const ls=f.text.split('\n');let k=ls.indexOf(it.raw);if(k<0&&it.n!=null)k=ls.findIndex(l=>l.startsWith('- **'+it.n+' '));if(k<0)throw new Error('it was already removed or renumbered; refresh');ls.splice(k,1);await putFile('STATUS.md',ls.join('\n'),f.sha,'[kevin-done] Sent in '+(isD?'Duet':'Art')+' chat: '+it.title.slice(0,70))});st.textContent='Marked as sent.';setTimeout(()=>refresh(false),1500)}catch(e){dn.disabled=false;st.textContent='Could not save ('+e.message+').'}});
       row.append(cp,dn,st);d.append(row);box.append(d);continue}
     if(it.chat){const cx=it.chat.startsWith('Codex')||/^Claude-[JF]$/.test(it.chat);const where=cx?'the '+it.chat+' chat':'R2\'s chat';
       d.insertBefore(el('div','for '+(cx?'Codex':'R2'),'For '+(cx?it.chat:'R2 (ChatGPT)')),d.querySelector('.q'));
@@ -1567,7 +1595,7 @@ function renderReady(){if(!DATA)return;readyAlerts();alertButton();const items=D
       const copy=async(txt,msg)=>{try{await navigator.clipboard.writeText(txt);st.textContent=msg}catch{const ta=el('textarea');ta.value=txt;document.body.append(ta);ta.select();try{document.execCommand('copy');st.textContent=msg}catch{st.textContent='Select the text above and copy it.'}ta.remove()}};
       const cp=el('button','go',cx?'Copy “check the hub”':'Copy for R2\'s chat');cp.type='button';cp.addEventListener('click',()=>copy(cx?'check the hub':it.text,'Copied. Paste it in '+where+', then tap Done.'));
       const full=el('button',null,'Copy full text');full.type='button';full.addEventListener('click',()=>copy(it.text,'Full text copied. Paste it in '+where+', then tap Done.'));
-      const dn=el('button',null,'Done, I sent it');dn.type='button';dn.addEventListener('click',async()=>{dn.disabled=true;try{await withRetry(async()=>{const f=await getFile('STATUS.md');const ls=f.text.split('\n');const k=ls.indexOf(it.raw);if(k<0)return;ls.splice(k,1);await putFile('STATUS.md',ls.join('\n'),f.sha,'[kevin-done] Sent in '+it.chat+' chat: '+it.title.slice(0,70))});st.textContent='Marked as sent.';setTimeout(()=>refresh(false),1500)}catch(e){dn.disabled=false;st.textContent='Could not save ('+e.message+').'}});
+      const dn=el('button',null,'Done, I sent it');dn.type='button';dn.addEventListener('click',async()=>{dn.disabled=true;try{await withRetry(async()=>{const f=await getFile('STATUS.md');const ls=f.text.split('\n');let k=ls.indexOf(it.raw);if(k<0&&it.n!=null)k=ls.findIndex(l=>l.startsWith('- **'+it.n+' '));if(k<0)throw new Error('it was already removed or renumbered; refresh');ls.splice(k,1);await putFile('STATUS.md',ls.join('\n'),f.sha,'[kevin-done] Sent in '+it.chat+' chat: '+it.title.slice(0,70))});st.textContent='Marked as sent.';setTimeout(()=>refresh(false),1500)}catch(e){dn.disabled=false;st.textContent='Could not save ('+e.message+').'}});
       row.append(cp);if(cx)row.append(full);row.append(dn,st);d.append(row);box.append(d);continue}
     const go=el('button','go','Send to R2');go.type='button';
     go.addEventListener('click',async()=>{if(go.dataset.arm!=='1'){go.dataset.arm='1';go.textContent='Tap again to send';return}go.disabled=true;go.textContent='Sending…';
@@ -1606,8 +1634,27 @@ document.getElementById('scan').addEventListener('click',async()=>{
     stopScan();token=m[1];store.set('wire.token',token);document.getElementById('setup').hidden=true;document.getElementById('app').hidden=false;refresh(true)},250);
 });
 if (!token) showSetup(); else refresh(true);
-setInterval(() => { if (token && !document.hidden) refresh(false); }, REFRESH_MS);
-document.addEventListener('visibilitychange', () => { if (!document.hidden && token) refresh(false); });
+let lastFull = Date.now(), pollBusy = false;
+async function quickCheck() {
+  if (!token || document.hidden || pollBusy) return; pollBusy = true;
+  try { const c = await gh('/commits?sha=main&per_page=1'); const h = c[0] && c[0].sha;
+    if ((h && h !== hubHead) || Date.now() - lastFull > 300000) { const prev = hubHead; await refresh(false); lastFull = Date.now(); if (prev && h !== prev) announce(prev); }
+    else setConn('ok', 'Live · checked ' + fmtTime.format(new Date()) + ' · updates within 20 seconds of any change');
+  } catch (e) { if (e.message === 'rate') setConn('err', 'GitHub says slow down' + (e.reset ? ': back at ' + fmtTime.format(e.reset) : '') + ' · last data shown'); }
+  finally { pollBusy = false; } }
+setInterval(quickCheck, 20000);
+// Tell Kevin the moment a chat finishes something: a banner, the tab title and (if allowed) a notification.
+function announce(prevHead) {
+  try { const ev = (DATA && DATA.events) || []; const k = ev.findIndex(e => e.sha === prevHead); const fresh = (k < 0 ? ev.slice(0, 5) : ev.slice(0, k)).filter(e => e.title && (/\[for-claude\]/.test(e.title) || e.actor === 'Claude'));
+    if (!fresh.length) return;
+    const lines = fresh.slice(0, 4).map(e => /\[for-claude\]/.test(e.title) ? 'Delivered: ' + e.title.replace(/^\[for-claude\]\s*/, '') : 'Claude: ' + e.title.replace(/\s+Co-Authored.*$/, ''));
+    let bn = document.getElementById('newsbar'); if (!bn) { bn = el('div', 'newsbar'); bn.id = 'newsbar'; bn.setAttribute('role', 'status'); document.body.append(bn); }
+    bn.replaceChildren(el('b', null, 'Just finished'), ...lines.map(t => el('div', null, t.slice(0, 140))));
+    const x = el('button', null, 'OK'); x.type = 'button'; x.addEventListener('click', () => bn.remove()); bn.append(x);
+    if ('Notification' in window && Notification.permission === 'granted') { const opt = { body: lines.join('\n').slice(0, 300), tag: 'wire-news', renotify: true, icon: 'icon-192.png' };
+      navigator.serviceWorker && navigator.serviceWorker.getRegistration ? navigator.serviceWorker.getRegistration().then(reg => reg ? reg.showNotification('Reactor Core: work finished', opt) : new Notification('Reactor Core: work finished', opt)).catch(() => {}) : new Notification('Reactor Core: work finished', opt); }
+  } catch {} }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && token) quickCheck(); });
 </script>
 <script>
 // ===== Kortana skin layout: header, needs-me strip, two columns, info pops, feed avatars =====
