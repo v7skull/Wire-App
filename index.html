@@ -678,6 +678,40 @@ html body .wtrunk.r2,html body .wtap.r2{box-shadow:0 0 6px var(--r2)} html body 
   .booting #app>section:nth-of-type(2){animation-delay:.05s}.booting #app>section:nth-of-type(3){animation-delay:.1s}.booting #app>section:nth-of-type(4){animation-delay:.15s}.booting #app>section:nth-of-type(5){animation-delay:.2s}}
 @keyframes boot{from{opacity:0;transform:translateY(14px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
 
+/* ---------- Collection picker (Kevin, Dec 15): choose the art for a collection; picks go to Claude ---------- */
+#pickp{--sec:var(--gold)}
+.pkbar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.pkbar button{all:unset;cursor:pointer;font:700 11px/1 var(--hud,inherit);letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;border-radius:2px;border:1px solid var(--line);color:var(--muted)}
+.pkbar button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);box-shadow:0 0 10px -3px var(--gold)}
+.pkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;align-items:start}
+.pkt{position:relative;display:grid;gap:6px;padding:6px;border:1px solid var(--line);border-radius:4px;background:rgba(255,255,255,.02);cursor:pointer;min-width:0}
+.pkt.pano{grid-column:span 2}
+.pkt.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset,0 0 18px -4px var(--gold)}
+.pkt.v-cut{opacity:.55}
+.pkim{position:relative;width:100%;border-radius:3px;overflow:hidden;background:#0b1020}
+.pkim img{width:100%;height:100%;object-fit:cover;display:block}
+.pkt.f-vertical .pkim{aspect-ratio:2/3}.pkt.f-horizontal .pkim{aspect-ratio:3/2}.pkt.f-square .pkim{aspect-ratio:1}.pkt.f-panoramic .pkim{aspect-ratio:3/1}
+.pkchk{position:absolute;top:6px;left:6px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:900 15px/1 system-ui;background:rgba(5,6,13,.7);border:2px solid rgba(255,255,255,.5);color:transparent}
+.pkt.on .pkchk{background:var(--gold);border-color:var(--gold);color:#1d1500}
+.pkzoom{all:unset;cursor:zoom-in;position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(5,6,13,.7);color:#fff;font-size:14px}
+.pkn{font-weight:600;font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+.pkmeta{display:flex;flex-wrap:wrap;gap:4px}
+.pkmeta span{font:700 10px/1 var(--hud,inherit);letter-spacing:.06em;text-transform:uppercase;padding:4px 6px;border-radius:2px;border:1px solid var(--line);color:var(--muted)}
+.pkmeta .v-keep{color:#3ddc97;border-color:#3ddc97}.pkmeta .v-fix{color:var(--gold);border-color:var(--gold)}.pkmeta .v-reserve{color:var(--muted)}.pkmeta .v-cut{color:var(--hot,#ff3b6b);border-color:var(--hot,#ff3b6b)}
+.pknote-c{font-size:12px;color:var(--muted);line-height:1.35;overflow-wrap:anywhere}
+.pkfoot{display:grid;gap:8px;margin-top:14px}
+.pkcount{font-weight:700}
+.pknote-l{font-size:12px;color:var(--muted)}
+.pknote{width:100%;box-sizing:border-box;font:inherit;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px}
+.pkgo{all:unset;cursor:pointer;justify-self:start;font:700 13px/1 var(--hud,inherit);letter-spacing:.08em;text-transform:uppercase;padding:12px 16px;border-radius:2px;background:var(--gold);color:#1d1500;box-shadow:0 0 14px -2px rgba(255,210,63,.75)}
+.pkgo[disabled]{opacity:.5;cursor:default}
+.pkst{font-size:13px;color:var(--muted)}
+.pkbox{position:fixed;inset:0;z-index:60;background:rgba(3,4,10,.92);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.pkbox img{max-width:100%;max-height:82vh;object-fit:contain;border-radius:4px}
+.pkcap{color:#fff;font-size:14px;margin-top:8px;text-align:center}
+.pkx{all:unset;cursor:pointer;position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:40px;height:40px;display:grid;place-items:center;font-size:22px;color:#fff;background:rgba(255,255,255,.1);border-radius:50%}
+@media (max-width:420px){.pkgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 /* ---------- Product pipeline: the level map ---------- */
 #prodp{--sec:var(--gold)}
 .ptrack{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:4px 0 14px}
@@ -750,7 +784,7 @@ html body .wtrunk.r2,html body .wtap.r2{box-shadow:0 0 6px var(--r2)} html body 
 </style>
 
 
-<script>/*build*/const WIRE_BUILD='20261210022456';
+<script>/*build*/const WIRE_BUILD='20261216002145';
 (function(){try{const k='wire.reloadedFor';fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/WIRE_BUILD='(\d+)'/);if(m&&m[1]!==WIRE_BUILD&&sessionStorage.getItem(k)!==m[1]){sessionStorage.setItem(k,m[1]);location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}catch{}})();</script>
 </head>
 <body>
@@ -788,6 +822,21 @@ html body .wtrunk.r2,html body .wtap.r2{box-shadow:0 0 6px var(--r2)} html body 
   <div class="newbar" id="newbar" hidden><span id="newtxt"></span><button type="button" class="chip" id="seen">Mark all seen</button><button type="button" class="chip" id="alerts">Turn on alerts</button></div>
 
   <nav class="spaces" id="spaces" aria-label="Business"><span class="lbl">Business</span></nav>
+
+  <section class="panel pickp" id="pickp" aria-labelledby="pick-h" hidden>
+    <h2 id="pick-h">Pick the collection</h2>
+    <p class="hint" id="pickhint">Tap the designs you want in this collection. Claude's verdict is on each one. Tap the magnifier to see it big. When you're happy, lock in your picks and Claude starts the project.</p>
+    <div class="pkbar" id="pkfilters" role="group" aria-label="Filter by format"></div>
+    <div class="pkgrid" id="pkgrid"></div>
+    <div class="pkfoot">
+      <div class="pkcount" id="pkcount" aria-live="polite"></div>
+      <label class="pknote-l" for="pknote">Notes for Claude (optional)</label>
+      <textarea id="pknote" class="pknote" rows="2" placeholder="e.g. put the visor on the hoodie back, the Vegas one as a panoramic"></textarea>
+      <button type="button" class="pkgo" id="pkgo">Lock in my picks</button>
+      <div class="pkst" id="pkst" aria-live="polite"></div>
+    </div>
+  </section>
+  <div class="pkbox" id="pkbox" hidden><button type="button" class="pkx" id="pkx" aria-label="Close">✕</button><img id="pkimg" alt=""><div class="pkcap" id="pkcap"></div></div>
 
   <section class="panel prodp" id="prodp" aria-labelledby="prod-h">
     <h2 id="prod-h">Product pipeline</h2>
@@ -1043,6 +1092,9 @@ async function load() {
   const head = commits[0] && commits[0].sha; hubHead = head || hubHead;
   const [statusMd, inboxMd, tasksMd, cinboxMd, needsMd, testMd, blockMd, duetMd] = await Promise.all([gh('/contents/STATUS.md?ref=main', true).catch(() => ''), gh('/contents/INBOX-R2.md?ref=main', true).catch(() => ''), gh('/contents/TASKS.md?ref=main', true).catch(() => ''), gh('/contents/INBOX-CLAUDE.md?ref=main', true).catch(() => ''), gh('/contents/NEEDS-KEVIN.md?ref=main', true).catch(() => ''), gh('/contents/TESTING.md?ref=main', true).catch(() => ''), gh('/contents/BLOCKERS.md?ref=main', true).catch(() => ''), gh('/contents/duet/LOG.md?ref=main', true).catch(() => '')]);
   const productsJs = await gh('/contents/products/products.json?ref=main', true).catch(() => '');
+  // Collection picker: Claude keeps collections/active.json; Kevin's picks are saved to the file it names.
+  let coll=null;try{coll=JSON.parse(await gh('/contents/collections/active.json?ref=main', true))}catch{coll=null}
+  if(coll&&coll.picksFile){try{coll.picks=JSON.parse(await gh('/contents/'+coll.picksFile+'?ref=main', true))}catch{coll.picks=null}}
   const events = [];
   for (const c of commits) {
     const subj = c.commit.message.split('\n')[0];
@@ -1084,7 +1136,7 @@ async function load() {
     });
   };
   const sig = head + '|' + (cx[0] ? cx.map(e => e.t).sort().pop() : ''); const changed = sig !== lastHead; lastHead = sig;
-  DATA = { generated: new Date().toISOString(), events, now, questions, inbox, waiting: parseWaiting(statusMd), score: parseScore(statusMd), review: parseReview(statusMd), ready: parseReady(statusMd), approvals: parseApprovals(needsMd), tests: parseTests(testMd), blockers: parseBlockers(blockMd), duet: parseDuet(duetMd), deliveries: buildDeliveries(commits, events), backlog, cinbox, tasksExist: !!tasksMd, products: parseProducts(productsJs) };
+  DATA = { generated: new Date().toISOString(), events, now, questions, inbox, waiting: parseWaiting(statusMd), score: parseScore(statusMd), review: parseReview(statusMd), ready: parseReady(statusMd), approvals: parseApprovals(needsMd), tests: parseTests(testMd), blockers: parseBlockers(blockMd), duet: parseDuet(duetMd), deliveries: buildDeliveries(commits, events), backlog, cinbox, tasksExist: !!tasksMd, products: parseProducts(productsJs), coll };
   return changed;
 }
 
@@ -1327,6 +1379,7 @@ setInterval(()=>{if(DATA){renderCrew()}},60000);
 function renderTop() {if(!DATA)return;
   renderWorking();try{renderCrew();renderNeeds();renderTests();renderStuck();renderDeliv();renderDuet()}catch(e){console.error(e)}
   try{renderProducts()}catch(e){console.error(e)}
+  try{renderPicker()}catch(e){console.error(e)}
   renderWaiting(DATA.waiting);renderScore();renderReview();renderReady();renderTasks();renderDone();renderNew();checkAlerts();try{tagSpaces();applySpace()}catch(e){console.error(e)}
   const dl = document.getElementById('now'); dl.replaceChildren();
   for (const k of ['Task', 'Doing', 'Blocked on', 'Next']) {
@@ -1781,6 +1834,53 @@ function prodCard(x,S,idx){const p=x.p,[lbl,tone]=PSTATE[x.state]||PSTATE.none,o
   const tg=el('button','ptoggle',open?'Less':'Details');tg.type='button';tg.setAttribute('aria-expanded',open);tg.addEventListener('click',()=>{prodOpen=open?'':p.id;prodKey='';renderProducts()});body.append(tg);
   c.append(im,body);return c}
 
+
+// ===== Collection picker (Kevin, Dec 15): Kevin taps the art he wants; "Lock in" saves the picks to the hub as a [kevin-picked] commit and Claude starts the project. =====
+let pkSel=null,pkFilter='all',pkKey='',pkEditing=false;
+const PKF=[['all','All'],['vertical','Vertical'],['horizontal','Horizontal'],['square','Square'],['panoramic','Panoramic'],['claude',"Claude's picks"]];
+const PKV={keep:'Claude: keep',fix:'Claude: fix first',reserve:'Claude: reserve',cut:'Claude: cut'};
+function pkStoreKey(C){return 'wire.picks.'+C.id}
+function pkInit(C){if(pkSel&&pkSel.id===C.id)return;let saved=null;try{saved=JSON.parse(localStorage.getItem(pkStoreKey(C))||'null')}catch{}
+  const locked=C.picks&&Array.isArray(C.picks.picked)?C.picks.picked:null;pkSel={id:C.id,set:new Set(saved||locked||[])};const n=document.getElementById('pknote');if(n&&C.picks&&C.picks.note&&!n.value)n.value=C.picks.note}
+function pkSave(C){try{localStorage.setItem(pkStoreKey(C),JSON.stringify([...pkSel.set]))}catch{}}
+function pkOpen(a){const b=document.getElementById('pkbox'),im=document.getElementById('pkimg');im.removeAttribute('src');document.getElementById('pkcap').textContent=a.title+(a.note?' · '+a.note:'');b.hidden=false;ghBlobUrl(a.file).then(u=>{im.src=u}).catch(()=>{document.getElementById('pkcap').textContent='Could not load the image.'})}
+document.addEventListener('click',e=>{if(e.target&&(e.target.id==='pkx'||e.target.id==='pkbox'))document.getElementById('pkbox').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const b=document.getElementById('pkbox');if(b)b.hidden=true}});
+function renderPicker(){const sec=document.getElementById('pickp');if(!sec||!DATA)return;const C=DATA.coll;
+  if(!C||!Array.isArray(C.arts)||!C.arts.length||C.status==='closed'){sec.hidden=true;return}sec.hidden=false;pkInit(C);
+  const locked=!!(C.picks&&C.picks.locked)&&!pkEditing;
+  const key=JSON.stringify([C.updated,C.arts.length,C.picks,pkFilter,[...pkSel.set],locked]);if(key===pkKey)return;pkKey=key;
+  document.getElementById('pick-h').textContent='Pick the collection · '+(C.brand?C.brand+' ':'')+(C.title||'');
+  if(C.hint)document.getElementById('pickhint').textContent=C.hint;
+  const fb=document.getElementById('pkfilters');fb.replaceChildren();
+  for(const [k,l] of PKF){const n=k==='all'?C.arts.length:k==='claude'?C.arts.filter(a=>a.verdict==='keep').length:C.arts.filter(a=>a.format===k).length;if(!n&&k!=='all')continue;
+    const b=el('button',null,l+' '+n);b.type='button';b.setAttribute('aria-pressed',String(pkFilter===k));b.addEventListener('click',()=>{pkFilter=k;pkKey='';renderPicker()});fb.append(b)}
+  const g=document.getElementById('pkgrid');g.replaceChildren();
+  const vis=C.arts.filter(a=>pkFilter==='all'||(pkFilter==='claude'?a.verdict==='keep':a.format===pkFilter));
+  for(const a of vis){const on=pkSel.set.has(a.id);const t=el('div','pkt f-'+(a.format||'square')+(a.format==='panoramic'?' pano':'')+(on?' on':'')+' v-'+(a.verdict||''));
+    t.setAttribute('role','checkbox');t.setAttribute('aria-checked',String(on));t.tabIndex=0;t.title=a.title;
+    const im=el('div','pkim');const ck=el('span','pkchk','✓');ck.setAttribute('aria-hidden','true');const z=el('button','pkzoom','🔍');z.type='button';z.setAttribute('aria-label','See '+a.title+' big');
+    z.addEventListener('click',e=>{e.stopPropagation();pkOpen(a)});im.append(ck,z);
+    ghBlobUrl(a.file).then(u=>{const i=new Image();i.alt='';i.decoding='async';i.loading='lazy';i.src=u;im.prepend(i)}).catch(()=>{});
+    const meta=el('div','pkmeta');meta.append(el('span',null,a.format||''));if(a.verdict)meta.append(el('span','v-'+a.verdict,PKV[a.verdict]||a.verdict));
+    t.append(im,el('div','pkn',a.title),meta);if(a.note)t.append(el('div','pknote-c',a.note));
+    const tog=()=>{if(locked)return;pkSel.set.has(a.id)?pkSel.set.delete(a.id):pkSel.set.add(a.id);pkSave(C);pkKey='';renderPicker()};
+    t.addEventListener('click',tog);t.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tog()}});g.append(t)}
+  const n=pkSel.set.size,tgt=C.target||6;
+  document.getElementById('pkcount').textContent=n+' picked'+(tgt?' · aim for '+tgt:'')+(locked?' · locked in':'');
+  const go=document.getElementById('pkgo'),st=document.getElementById('pkst'),note=document.getElementById('pknote');
+  note.disabled=locked;
+  if(locked){const when=C.picks.at?new Date(C.picks.at).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
+    st.textContent='Locked in '+when+'. Claude has your picks and is building the collection.';go.textContent='Change my picks';go.disabled=false;
+    go.onclick=()=>{pkEditing=true;pkKey='';renderPicker()};return}
+  go.textContent='Lock in '+n+' pick'+(n===1?'':'s')+' → Claude starts';go.disabled=!n;st.textContent=pkEditing?'Change your picks, then lock in again.':'';
+  go.onclick=async()=>{go.disabled=true;st.textContent='Saving…';const picked=C.arts.filter(a=>pkSel.set.has(a.id)).map(a=>a.id);
+    const body={collection:C.id,brand:C.brand||'',title:C.title||'',picked,note:(note.value||'').trim(),at:new Date().toISOString(),locked:true};
+    try{await withRetry(async()=>{let sha;try{sha=(await getFile(C.picksFile)).sha}catch{sha=undefined}
+      await putFile(C.picksFile,JSON.stringify(body,null,1)+'\n',sha,'[kevin-picked] '+(C.brand?C.brand+' ':'')+(C.title||'collection')+': '+picked.length+' designs ('+picked.join(', ').slice(0,160)+')')});
+      C.picks=body;pkEditing=false;pkKey='';st.textContent='Saved. Claude starts the collection now.';renderPicker();setTimeout(()=>refresh(false),2000)}
+    catch(e){go.disabled=false;st.textContent='Could not save ('+e.message+'). Tap again.'}}}
+
 // ---- Alerts: tell Kevin when a Codex chat has new work ("check the hub") ----
 let seenReady=null;function readyAlerts(){if(!DATA)return;const cx=(DATA.approvals||[]).map(a=>({raw:a.raw,chat:a.who+': '+a.what.slice(0,60)}));
   const n=(DATA.approvals||[]).length+(DATA.ready||[]).filter(r=>MANUAL_LANES.has(r.chat||'')).length;try{document.title=(n?'('+n+') ':'')+'Reactor Core';if(navigator.setAppBadge)n?navigator.setAppBadge(n):navigator.clearAppBadge()}catch{}
@@ -1989,7 +2089,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && to
 </nav>
 <script>
 (function(){const app=document.getElementById('app'),nav=document.getElementById('ptabs');if(!app||!nav)return;
-const map={prodp:'products',testp:'test',stuckp:'today',needs:'today',delivp:'today',duetp:'hub',crew:'today',score:'today',reviewp:'today',working:'today',tasksp:'tasks',donep:'tasks',readyp:'send'};
+const map={pickp:'products',prodp:'products',testp:'test',stuckp:'today',needs:'today',delivp:'today',duetp:'hub',crew:'today',score:'today',reviewp:'today',working:'today',tasksp:'tasks',donep:'tasks',readyp:'send'};
 for(const e of app.children){if(e.id==='wires'||e.tagName==='HEADER'||e.id==='newbar'||e.id==='spaces')continue;let t=map[e.id];
  if(!t){if(e.classList.contains('waiting'))t='today';else if(e.classList.contains('msg'))t='send';else t='hub'}e.dataset.tab=t}
 let cur='today';try{cur=localStorage.getItem('wire.ptab')||'today'}catch{}
