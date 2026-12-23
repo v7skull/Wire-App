@@ -734,6 +734,25 @@ html body .wtrunk.r2,html body .wtap.r2{box-shadow:0 0 6px var(--r2)} html body 
 .artrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .rdfiles{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 2px}.rdfiles .lbl{font-size:12px;color:var(--muted)}.rdfiles button{font-size:12px;padding:4px 9px}
 
+/* ---------- Mark up a design (Kevin, Dec 23) ---------- */
+.mksrc{display:grid;gap:10px}.mkfind{display:grid;gap:8px}.mkfind input,.mkx input[type=text],.mkx textarea{width:100%;box-sizing:border-box;background:var(--base,#05060d);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:15px/1.4 inherit;font-family:inherit}
+.mklist{display:grid;gap:4px;max-height:260px;overflow:auto;margin:0;padding:0;list-style:none}.mklist button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:14px;overflow-wrap:anywhere}
+.mklist button small{display:block;color:var(--muted);font-size:12px}.mklist button:hover,.mklist button:focus-visible{border-color:var(--accent)}
+.mkpicks{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.mkpicks button{all:unset;cursor:pointer;flex:0 0 96px;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:12px;color:var(--ink)}.mkpicks button:focus-visible,.mkpicks button:hover{border-color:var(--accent)}
+.mkpicks span{display:block;height:78px;background:#0a0e1c center/cover no-repeat}.mkpicks em{display:block;font-style:normal;padding:5px 7px;line-height:1.25}
+.mkx{position:fixed;inset:0;z-index:80;background:#05060d;color:var(--ink);display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 360px;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+.mkx[hidden]{display:none}.mkbar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.mkx button{cursor:pointer;font:600 14px/1 inherit;font-family:inherit;min-height:40px;padding:0 13px;border-radius:8px;border:1px solid var(--line);background:#0e1426;color:var(--ink)}
+.mkx button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.mkx button:disabled{opacity:.45;cursor:default}
+.mkx button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#02121a}.mkx button.go{background:var(--gold);border-color:var(--gold);color:#221800}
+.mkgrp{display:flex;gap:4px}.mkbar .sp{flex:1}.mkstage{overflow:auto;position:relative;overscroll-behavior:contain;background:#0a0c14}
+.mkwrap{position:relative;margin:0 auto}.mkwrap img{display:block;width:100%;height:auto;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none}.mkwrap svg{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;overflow:visible}
+.mkwrap svg.drag{touch-action:none}.mkwrap svg .bd{cursor:grab;touch-action:none}
+.mkside{border-left:1px solid var(--line);overflow:auto;padding:12px;display:grid;gap:12px;align-content:start}.mkside label{font-size:13px;color:var(--muted);display:grid;gap:5px}
+.mknote{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:start}.mknote>b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#ff2d55;color:#fff;font-size:14px;margin-top:5px}.mknote.need textarea{border-color:var(--hot)}
+.mkwho{display:flex;flex-wrap:wrap;gap:6px}.mkside p{margin:0}.mkout{border:1px solid var(--line);border-radius:10px;padding:11px;display:grid;gap:9px}.mkout h4{margin:0;font-size:15px}.mkout .mkgrp{flex-wrap:wrap;gap:6px}
+@media (max-width:820px){.mkx{grid-template:auto minmax(0,46dvh) minmax(0,1fr)/minmax(0,1fr)}.mkside{border-left:0;border-top:1px solid var(--line)}.mkx textarea,.mkx input[type=text]{font-size:16px}.mkbar{padding:8px;gap:6px}.mkx .mkbar button{padding:0 11px}}
+
 /* ---------- Product pipeline: the level map ---------- */
 #prodp{--sec:var(--gold)}
 .ptrack{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:4px 0 14px}
@@ -806,7 +825,7 @@ html body .wtrunk.r2,html body .wtap.r2{box-shadow:0 0 6px var(--r2)} html body 
 </style>
 
 
-<script>/*build*/const WIRE_BUILD='20261221185037';
+<script>/*build*/const WIRE_BUILD='20261223233204';
 (function(){try{const k='wire.reloadedFor';fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/WIRE_BUILD='(\d+)'/);if(m&&m[1]!==WIRE_BUILD&&sessionStorage.getItem(k)!==m[1]){sessionStorage.setItem(k,m[1]);location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}catch{}})();</script>
 </head>
 <body>
@@ -951,6 +970,12 @@ html body .wtrunk.r2,html body .wtap.r2{box-shadow:0 0 6px var(--r2)} html body 
     <h2 id="ready-h">Ready to send</h2><p class="note" id="alertnote"></p>
     <p class="hint" style="margin:0 0 10px">Messages Claude prepared for you. Read one, then send it as-is or edit it first.</p>
     <div id="readylist"></div>
+  </section>
+
+  <section class="panel mkup" id="mkup" aria-labelledby="mk-h">
+    <h2 id="mk-h">Mark up a design</h2>
+    <p class="hint">Mark the exact spot, write what to change, and send it to the right chats. Works with any image: art, print layouts, mockups, labels or screenshots.</p>
+    <div class="mksrc" id="mksrc"></div>
   </section>
 
   <section class="panel artsave" id="artsave" aria-labelledby="art-h">
@@ -1412,7 +1437,7 @@ function renderTop() {if(!DATA)return;
   try{renderProducts()}catch(e){console.error(e)}
   try{renderPicker()}catch(e){console.error(e)}
   try{renderLaunch()}catch(e){console.error(e)}
-  try{renderArtSave()}catch(e){console.error(e)}
+  try{renderMarkup();renderArtSave()}catch(e){console.error(e)}
   renderWaiting(DATA.waiting);renderScore();renderReview();renderReady();renderTasks();renderDone();renderNew();checkAlerts();try{tagSpaces();applySpace()}catch(e){console.error(e)}
   const dl = document.getElementById('now'); dl.replaceChildren();
   for (const k of ['Task', 'Doing', 'Blocked on', 'Next']) {
@@ -1638,7 +1663,7 @@ function openZoom(opts,idx){document.querySelector('.zoom')?.remove();
   document.addEventListener('keydown',key);
   sc.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();zoomBy(e.deltaY<0?1.2:1/1.2)}},{passive:false});
   bar.append(title);if(opts.length>1)bar.append(mk('‹','Previous option',()=>show(idx-1)),mk('›','Next option',()=>show(idx+1)));
-  bar.append(mk('−','Zoom out',()=>zoomBy(1/1.5)),mk('+','Zoom in',()=>zoomBy(1.5)),mk('✕','Close',close));
+  bar.append(mk('✎','Mark this picture up',()=>{const o=opts[idx];close();mkOpen({path:o.path,title:o.label})}));bar.append(mk('−','Zoom out',()=>zoomBy(1/1.5)),mk('+','Zoom in',()=>zoomBy(1.5)),mk('✕','Close',close));
   z.append(bar,sc,hint);document.body.append(z);show(idx)}
 const imgCache={};
 async function imgURL(path){if(imgCache[path])return imgCache[path];const r=await fetch(API+'/contents/'+path.split('/').map(encodeURIComponent).join('/')+'?ref=main',{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github.raw','X-GitHub-Api-Version':'2022-11-28'}});if(!r.ok)throw new Error('HTTP '+r.status);return imgCache[path]=URL.createObjectURL(await r.blob())}
@@ -1862,7 +1887,7 @@ function prodCard(x,S,idx){const p=x.p,[lbl,tone]=PSTATE[x.state]||PSTATE.none,o
   if(p.next){const n=el('p','pnext');n.append(el('b',null,'Next: '),document.createTextNode(p.next));more.append(n)}
   if((p.done||[]).length){const ul=el('ul','pdone');for(const d of p.done)ul.append(el('li',null,d));more.append(ul)}
   const links=el('div','plinks');if(p.etsy){const a=el('a',null,'Etsy listing ↗');a.href='https://www.etsy.com/listing/'+p.etsy;a.target='_blank';a.rel='noopener';links.append(a)}
-  if(p.review){const a=el('a',null,'Latest review ↗');a.href=BLOB+p.review;a.target='_blank';a.rel='noopener';links.append(a)}if(links.children.length)more.append(links);
+  if(p.review){const a=el('a',null,'Latest review ↗');a.href=BLOB+p.review;a.target='_blank';a.rel='noopener';links.append(a)}if(p.thumb)links.append(mkBtn('Mark up the art',e=>{e.stopPropagation();mkOpen({path:p.thumb,title:p.name})},'open'));if(links.children.length)more.append(links);
   body.append(more);
   const tg=el('button','ptoggle',open?'Less':'Details');tg.type='button';tg.setAttribute('aria-expanded',open);tg.addEventListener('click',()=>{prodOpen=open?'':p.id;prodKey='';renderProducts()});body.append(tg);
   c.append(im,body);return c}
@@ -1930,6 +1955,105 @@ function renderArtSave(){const sec=document.getElementById('artsave');if(!sec||!
   const holder=el('div');const mk=()=>{holder.replaceChildren(artSaver({title:'Art',folder:fi.value.replace(/\/$/,''),names:[]},null))};fi.addEventListener('change',mk);mk();any.append(fr,holder);box.append(any);
   if(!A.length)box.prepend(el('p','note','Nothing waiting. When you send an Art line that names its files, it shows up here.'))}
 
+
+// ===== Mark up a design (Kevin, Dec 23: "mark an exact spot and add a note and send that to each chat"). Saves the marked picture and numbered notes to reports/assets/markups/, then messages each agent. =====
+const MK_WHO=[['Art','Art chat'],['Codex-P','Codex-P'],['R2','R2'],['Codex-K','Codex-K'],['Claude','Claude']];
+const MK_RED='#ff2d55';let MK=null,mkTree=null;
+const mkBtn=(t,f,c)=>{const b=el('button',c||null,t);b.type='button';b.addEventListener('click',f);return b};
+function mkSlug(t){return (t||'design').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)||'design'}
+function mkCenter(m){if(m.t==='pin')return [m.x,m.y];if(m.t==='box')return [m.x+m.w/2,m.y+m.h/2];const xs=m.p.map(q=>q[0]),ys=m.p.map(q=>q[1]);return [(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2]}
+function mkAnchor(m){return m.t==='draw'?m.p[0]:[m.x,m.y]}
+function mkWhere(m){const [x,y]=mkCenter(m),pc=v=>Math.round(v*1000)/10;const v=y<1/3?'top':y<2/3?'middle':'bottom',h=x<1/3?'left':x<2/3?'center':'right';
+  let s=v+' '+h+', '+pc(x)+'% from the left and '+pc(y)+'% from the top';if(MK.W)s+=', pixel '+Math.round(x*MK.W)+' × '+Math.round(y*MK.H)+' of '+MK.W+' × '+MK.H;
+  if(m.t==='box')s+=', box '+pc(m.w)+'% wide × '+pc(m.h)+'% tall';if(m.t==='draw')s+=', outlined area';return s}
+function mkText(who,o){const L=['CORRECTIONS FROM KEVIN: '+o.title,''];const n=o.marks.length;
+  if(who==='Art')L.push('I attached 2 pictures. Picture 1 is the clean original: edit this one. Picture 2 is the same picture with numbered red marks that only show WHERE to change things.','');
+  else L.push('Original: '+o.orig,'Marked picture: '+o.dir+'/marked.jpg','The red marks only show where to make each change.','');
+  L.push(n===1?'Make this change:':'Make these '+n+' changes:');o.marks.forEach((m,i)=>L.push((i+1)+'. '+m.note.trim()+' ['+m.where+']'));
+  if(o.extra)L.push('','Also: '+o.extra);
+  L.push('','Change only what is listed. Keep everything else exactly the same: style, colors, faces, framing and size. Do not draw the red marks or numbers in the result.');
+  if(who==='Art')L.push('Send back one finished picture at full size.');
+  else if(who==='Claude')L.push('Check these against the corrected file when it comes back.');
+  else L.push('Save the corrected version as a new file, answer each number with what you changed, and push it [for-claude] for review. This does not approve publishing, spending or live store changes.');
+  return L.join('\n')}
+function mkOpen(src){const u=document.getElementById('mkx');if(u)u.remove();
+  MK={title:src.title||'',path:src.path||'',file:src.file||null,url:'',W:0,H:0,marks:[],mode:'pin',zoom:1,who:new Set(),extra:'',sent:null};mkBuild();
+  const go=async()=>{MK.url=src.file?URL.createObjectURL(src.file):await ghBlobUrl(src.path);const im=MK.img;im.onload=()=>{MK.W=im.naturalWidth;MK.H=im.naturalHeight;MK.say('Tap the picture where something is wrong.');mkFit();mkDraw()};im.onerror=()=>MK.say('This file could not be shown as a picture.');im.src=MK.url};
+  MK.say('Loading the picture…');go().catch(e=>MK.say('Could not load the picture ('+e.message+').'));renderMarkup(true)}
+function mkFit(){if(!MK||!MK.W)return;const sw=MK.stage.clientWidth,sh=MK.stage.clientHeight;MK.base=Math.min(sw,sh*MK.W/MK.H);MK.wrap.style.width=Math.round(MK.base*MK.zoom)+'px'}
+function mkZoom(f){const s=MK.stage,cx=(s.scrollLeft+s.clientWidth/2)/Math.max(1,MK.wrap.offsetWidth),cy=(s.scrollTop+s.clientHeight/2)/Math.max(1,MK.wrap.offsetHeight);MK.zoom=Math.min(12,Math.max(1,MK.zoom*f));mkFit();s.scrollLeft=cx*MK.wrap.offsetWidth-s.clientWidth/2;s.scrollTop=cy*MK.wrap.offsetHeight-s.clientHeight/2;mkDraw()}
+function mkMode(m){MK.mode=m;for(const b of MK.modes)b.setAttribute('aria-pressed',String(b.dataset.m===m));MK.svg.classList.toggle('drag',m!=='pin')}
+function mkDraw(live){if(!MK||!MK.W)return;const NS='http://www.w3.org/2000/svg',W=MK.W,H=MK.H,k=W/Math.max(1,MK.wrap.offsetWidth),svg=MK.svg;svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.replaceChildren();
+  const add=(t,a,par)=>{const e=document.createElementNS(NS,t);for(const q in a)e.setAttribute(q,a[q]);(par||svg).append(e);return e};
+  const shape=(m,col,w)=>{if(m.t==='box')add('rect',{x:m.x*W,y:m.y*H,width:m.w*W,height:m.h*H,fill:'none',stroke:col,'stroke-width':w*k});if(m.t==='draw')add('polyline',{points:m.p.map(q=>q[0]*W+','+q[1]*H).join(' '),fill:'none',stroke:col,'stroke-width':w*k,'stroke-linejoin':'round','stroke-linecap':'round'})};
+  [...MK.marks,...(live?[live]:[])].forEach((m,i)=>{shape(m,'#fff',6);shape(m,MK_RED,3);if(m===live)return;const [ax,ay]=mkAnchor(m),g=add('g',{class:'bd','data-i':i});
+    add('circle',{cx:ax*W,cy:ay*H,r:22*k,fill:'transparent'},g);add('circle',{cx:ax*W,cy:ay*H,r:13*k,fill:MK_RED,stroke:'#fff','stroke-width':2.5*k},g);
+    const t=add('text',{x:ax*W,y:ay*H,'text-anchor':'middle','dominant-baseline':'central',fill:'#fff','font-size':14*k,'font-weight':700,'font-family':'system-ui,sans-serif'},g);t.textContent=i+1})}
+function mkNotes(focus){const b=MK.notes;b.replaceChildren();MK.marks.forEach((m,i)=>{const r=el('div','mknote');const ta=el('textarea');ta.rows=2;ta.maxLength=600;ta.value=m.note;ta.placeholder='What should change here?';ta.setAttribute('aria-label','Note for mark '+(i+1));ta.addEventListener('input',()=>{m.note=ta.value;if(r.classList.contains('need')){r.classList.remove('need');MK.say('')}});
+    const x=mkBtn('✕',()=>{MK.marks.splice(i,1);mkNotes();mkDraw()});x.setAttribute('aria-label','Delete mark '+(i+1));r.append(el('b',null,String(i+1)),ta,x);b.append(r);if(focus===i)setTimeout(()=>{ta.focus({preventScroll:true});r.scrollIntoView({block:'nearest'})},30)});
+  if(!MK.marks.length)b.append(el('p','note','No marks yet. Each one gets a number and a note here.'));MK.undo.disabled=!MK.marks.length}
+function mkAdd(m){m.note='';MK.marks.push(m);mkDraw();mkNotes(MK.marks.length-1);MK.say('')}
+function mkBuild(){const x=el('div','mkx');x.id='mkx';x.setAttribute('role','dialog');x.setAttribute('aria-modal','true');x.setAttribute('aria-label','Mark up a design');
+  const bar=el('div','mkbar'),g1=el('div','mkgrp'),g2=el('div','mkgrp');MK.modes=[['pin','Pin'],['box','Box'],['draw','Draw']].map(([m,l])=>{const b=mkBtn(l,()=>mkMode(m));b.dataset.m=m;g1.append(b);return b});
+  const zo=mkBtn('−',()=>mkZoom(1/1.6)),zi=mkBtn('+',()=>mkZoom(1.6));zo.setAttribute('aria-label','Zoom out');zi.setAttribute('aria-label','Zoom in');MK.undo=mkBtn('Undo',()=>{MK.marks.pop();mkNotes();mkDraw()});g2.append(zo,zi,MK.undo);
+  bar.append(g1,g2,el('span','sp'),mkBtn('Close',mkClose));
+  const stage=MK.stage=el('div','mkstage'),wrap=MK.wrap=el('div','mkwrap');MK.img=el('img');MK.img.alt='Design to mark up';MK.svg=document.createElementNS('http://www.w3.org/2000/svg','svg');wrap.append(MK.img,MK.svg);stage.append(wrap);
+  const side=MK.side=el('div','mkside');const st=el('p','note');st.setAttribute('aria-live','polite');MK.say=t=>{st.textContent=t};
+  const lt=el('label',null,'Name');const ti=el('input');ti.type='text';ti.maxLength=70;ti.value=MK.title;ti.placeholder='e.g. Vegas poster';ti.addEventListener('input',()=>{MK.title=ti.value});lt.append(ti);MK.ti=ti;
+  MK.notes=el('div','mksrc');const le=el('label',null,'Anything else (optional)');const ex=el('textarea');ex.rows=2;ex.maxLength=600;ex.addEventListener('input',()=>{MK.extra=ex.value});le.append(ex);
+  const wl=el('div','mksrc');wl.append(el('p','note','Send to (pick one or more)'));const wr=el('div','mkwho');for(const [k,l] of MK_WHO){const b=mkBtn(l,()=>{MK.who.has(k)?MK.who.delete(k):MK.who.add(k);b.setAttribute('aria-pressed',String(MK.who.has(k)))});b.setAttribute('aria-pressed','false');wr.append(b)}wl.append(wr);
+  MK.go=mkBtn('Save and send',mkSend,'go');side.append(st,lt,MK.notes,le,wl,MK.go);x.append(bar,stage,side);document.body.append(x);document.body.style.overflow='hidden';mkMode('pin');mkNotes();mkPointer();MK.modes[0].focus()}
+function mkPointer(){const svg=MK.svg;let d=null;const pt=e=>{const r=svg.getBoundingClientRect(),c=v=>Math.min(1,Math.max(0,v));return [c((e.clientX-r.left)/r.width),c((e.clientY-r.top)/r.height)]};
+  const box=(a,b)=>({t:'box',x:Math.min(a[0],b[0]),y:Math.min(a[1],b[1]),w:Math.abs(a[0]-b[0]),h:Math.abs(a[1]-b[1])});
+  svg.addEventListener('pointerdown',e=>{if(!MK.W||MK.sent||e.button)return;const g=e.target.closest('.bd'),q=pt(e);if(g){d={k:'move',i:+g.dataset.i,a:q,c:[e.clientX,e.clientY],o:JSON.stringify(MK.marks[+g.dataset.i])}}else if(MK.mode==='pin'){d={k:'pin',a:q,c:[e.clientX,e.clientY]};return}else d={k:MK.mode,a:q,c:[e.clientX,e.clientY],p:[q]};e.preventDefault();svg.setPointerCapture(e.pointerId)});
+  svg.addEventListener('pointermove',e=>{if(!d||d.k==='pin')return;const q=pt(e);if(d.k==='move'){const m=MK.marks[d.i],o=JSON.parse(d.o),dx=q[0]-d.a[0],dy=q[1]-d.a[1],c=(v,z)=>Math.min(1-(z||0),Math.max(0,v));if(m.t==='draw')m.p=o.p.map(r=>[c(r[0]+dx),c(r[1]+dy)]);else{m.x=c(o.x+dx,o.w);m.y=c(o.y+dy,o.h)}mkDraw()}
+    else if(d.k==='box')mkDraw(box(d.a,q));else{d.p.push(q);mkDraw({t:'draw',p:d.p})}});
+  svg.addEventListener('pointerup',e=>{if(!d)return;const q=pt(e),far=Math.hypot(e.clientX-d.c[0],e.clientY-d.c[1]),t=d;d=null;if(t.k==='move'){if(far<5)mkNotes(t.i);return}
+    if(t.k==='pin'){if(far<10)mkAdd({t:'pin',x:q[0],y:q[1]});return}if(far<8&&(t.p.length<8||t.k==='box')){mkAdd({t:'pin',x:t.a[0],y:t.a[1]});return}
+    mkAdd(t.k==='box'?box(t.a,q):{t:'draw',p:t.p.filter((r,i)=>i%2===0||i===t.p.length-1)})});
+  svg.addEventListener('pointercancel',()=>{d=null;mkDraw()})}
+function mkClose(){const x=document.getElementById('mkx');if(x)x.hidden=true;document.body.style.overflow='';if(MK&&MK.sent)MK=null;renderMarkup(true)}
+function mkResume(){const x=document.getElementById('mkx');if(x){x.hidden=false;document.body.style.overflow='hidden';mkFit();mkDraw()}}
+document.addEventListener('keydown',e=>{const x=document.getElementById('mkx');if(!x||x.hidden)return;if(e.key==='Escape')mkClose();else if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/TEXTAREA|INPUT/.test(e.target.tagName)&&MK&&!MK.sent){e.preventDefault();MK.marks.pop();mkNotes();mkDraw()}
+  else if(e.key==='Tab'){const f=[...x.querySelectorAll('button:not(:disabled),input,textarea')];if(!f.length)return;if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}}});
+addEventListener('resize',()=>{const x=document.getElementById('mkx');if(MK&&x&&!x.hidden){mkFit();mkDraw()}});
+async function mkRender(){const f=Math.min(1,2400/Math.max(MK.W,MK.H)),w=Math.round(MK.W*f),h=Math.round(MK.H*f),c=el('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(MK.img,0,0,w,h);const u=Math.max(w,h)/1000;g.lineJoin=g.lineCap='round';
+  MK.marks.forEach((m,i)=>{for(const [col,lw] of [['#fff',7],[MK_RED,3.5]]){g.strokeStyle=col;g.lineWidth=lw*u;if(m.t==='box')g.strokeRect(m.x*w,m.y*h,m.w*w,m.h*h);if(m.t==='draw'){g.beginPath();m.p.forEach((q,j)=>j?g.lineTo(q[0]*w,q[1]*h):g.moveTo(q[0]*w,q[1]*h));g.stroke()}}
+    const [ax,ay]=mkAnchor(m),r=15*u,bx=ax*w,by=ay*h;g.beginPath();g.arc(bx,by,r,0,7);g.fillStyle=MK_RED;g.fill();g.lineWidth=3*u;g.strokeStyle='#fff';g.stroke();g.fillStyle='#fff';g.font='700 '+Math.round(17*u)+'px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(String(i+1),bx,by+u)});
+  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));if(!b)throw new Error('the marked picture could not be made');return b}
+async function mkSend(){const m=MK;if(!m.W)return;if(!m.marks.length){m.say('Mark at least one spot first.');return}
+  const bad=m.marks.findIndex(q=>!q.note.trim());if(bad>=0){const r=m.notes.children[bad];r.classList.add('need');r.querySelector('textarea').focus();m.say('Write a note for mark '+(bad+1)+', or delete it.');return}
+  if(!m.title.trim()){m.say('Give it a short name first.');m.ti.focus();return}if(!m.who.size){m.say('Pick who should make the change.');return}
+  m.go.disabled=true;const title=m.title.trim().replace(/[\r\n·#]+/g,' '),dir=m.dir||(m.dir='reports/assets/markups/'+prStamp().slice(0,16).replace(/[T:]/g,'-')+'_'+mkSlug(title));
+  const to=[...m.who],names=to.map(k=>MK_WHO.find(q=>q[0]===k)[1]).join(', ');m.done=m.done||new Set();const step=async(k,label,f)=>{if(m.done.has(k))return;m.say(label);await f();m.done.add(k)};
+  try{const jpg=await mkRender();let orig=m.path;if(m.file){const ext=/png/.test(m.file.type)?'.png':/webp/.test(m.file.type)?'.webp':'.jpg';orig=dir+'/original'+ext;await step('orig','Saving the original…',()=>putBinary(orig,m.file,'[kevin-markup] '+title+': original'))}
+    const o={title,dir,orig,extra:m.extra.trim(),marks:m.marks.map(q=>({...q,where:mkWhere(q)}))};
+    m.say('Saving the marked picture…');await putBinary(dir+'/marked.jpg',jpg,'[kevin-markup] '+title+': marked picture');
+    const md='# Markup: '+title+'\n\nFrom Kevin, '+prStamp().slice(0,16).replace('T',' ')+' (Reactor Core). Sent to: '+names+'.\n\n![Marked picture](marked.jpg)\n\nOriginal: `'+orig+'`\n\n'+o.marks.map((q,i)=>(i+1)+'. **'+q.note.trim().replace(/\s+/g,' ')+'**: '+q.where).join('\n')+(o.extra?'\n\nAlso: '+o.extra:'')+'\n';
+    m.say('Saving the notes…');await putBinary(dir+'/notes.md',new Blob([md]),'[kevin-markup] '+title+': '+o.marks.length+' note'+(o.marks.length>1?'s':'')+' for '+names);
+    for(const k of to)await step('to-'+k,'Sending to '+k+'…',()=>k==='Art'?addArtSave('Fixed: '+title,{folder:dir,names:['fixed.png']}):k==='Claude'?sendToClaude('Markup: '+title,mkText(k,o)):sendToAgent(k,'Markup: '+title,mkText(k,o)));
+    m.sent=o;m.undo.disabled=true;mkSentView(to,o,jpg);setTimeout(()=>refresh(false),1500)}
+  catch(e){m.go.disabled=false;m.say('Stopped: '+(e.message==='nowrite'?'your token is read-only.':e.message+'.')+' Your marks are still here; press Save and send to continue.')}}
+function mkSentView(to,o,jpg){const s=MK.side;const st=el('p','note');st.setAttribute('aria-live','polite');const copy=async(t,msg)=>{try{await navigator.clipboard.writeText(t);st.textContent=msg}catch{const ta=el('textarea');ta.value=t;s.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch{}ta.remove();st.textContent=ok?msg:'Copying was blocked by the browser.'}};
+  const save=(u,n)=>{const a=el('a');a.href=u;a.download=n;document.body.append(a);a.click();a.remove();st.textContent='Downloaded '+n+'.'};const ju=URL.createObjectURL(jpg),sl=mkSlug(o.title),ox=(o.orig.match(/\.\w+$/)||['.png'])[0];
+  s.replaceChildren(el('p',null,'Saved to the hub with '+o.marks.length+' note'+(o.marks.length>1?'s':'')+'. Last step for each chat:'),st);
+  for(const k of to){const c=el('div','mkout'),g=el('div','mkgrp');c.append(el('h4',null,MK_WHO.find(q=>q[0]===k)[1]));
+    if(k==='Art'){c.append(el('p','note','The art chat can\'t open the hub. Attach both pictures in this order, then paste the text.'));g.append(mkBtn('1. Clean picture',()=>save(MK.url,sl+'-1-clean'+ox)),mkBtn('2. Marked picture',()=>save(ju,sl+'-2-marked.jpg')),mkBtn('3. Copy text',()=>copy(mkText(k,o),'Text copied. Paste it in the art chat.'),'go'));c.append(g,el('p','note','When the fixed picture comes back, save it under Save art to the hub. It is already on the list.'))}
+    else{c.append(el('p','note','The notes are in its hub inbox. Paste this short message so it looks, or paste the full text.'));g.append(mkBtn('Copy message',()=>copy('Check the hub. New markup from me in '+(k==='R2'?'INBOX-R2.md':k==='Claude'?'INBOX-CLAUDE.md':'inbox/'+k+'.md')+': '+o.title,'Copied. Paste it in the '+k+' chat.'),'go'),mkBtn('Copy full text',()=>copy(mkText(k,o),'Full text copied.')));c.append(g)}s.append(c)}
+  s.append(mkBtn('Finish',mkClose));s.scrollTop=0}
+async function mkFind(q,ul,st){if(!mkTree){st.textContent='Reading the hub…';const t=await gh('/git/trees/main?recursive=1');mkTree=(t.tree||[]).filter(f=>f.type==='blob'&&/\.(png|jpe?g|webp)$/i.test(f.path)&&!/^archive\//.test(f.path)).map(f=>f.path).sort((a,b)=>{const d=p=>(p.match(/20\d\d-\d\d-\d\d/)||[''])[0];return d(b).localeCompare(d(a))||a.localeCompare(b)})}
+  const w=q.toLowerCase().split(/\s+/).filter(Boolean),hit=mkTree.filter(p=>w.every(x=>p.toLowerCase().includes(x)));ul.replaceChildren();for(const p of hit.slice(0,40)){const n=p.split('/').pop(),b=mkBtn('',()=>mkOpen({path:p,title:n.replace(/\.\w+$/,'').replace(/[-_]+/g,' ')}));b.append(document.createTextNode(n),el('small',null,p.split('/').slice(0,-1).join('/').replace(/^reports\/assets\//,'')));const li=el('li');li.append(b);ul.append(li)}
+  st.textContent=hit.length?(hit.length>40?'Newest 40 of '+hit.length+'. Type more to narrow it.':hit.length+' found.'):'Nothing found. Try yuki, poster, mockup or hoodie.'}
+let mkKey='';
+function renderMarkup(force){const box=document.getElementById('mksrc');if(!box||!DATA)return;const P=((DATA.products||{}).products||[]).filter(p=>p.thumb);const key=P.map(p=>p.id+p.thumb).join('|');if(!force&&key===mkKey)return;mkKey=key;box.replaceChildren();
+  if(MK&&!MK.sent&&document.getElementById('mkx')){const r=el('div','artrow');r.append(mkBtn('Continue: '+(MK.title||'your markup')+' ('+MK.marks.length+')',mkResume,'go'),el('span','note','You closed this before sending it.'));box.append(r)}
+  const pick=el('input');pick.type='file';pick.accept='image/png,image/jpeg,image/webp';pick.hidden=true;const use=f=>{if(f&&/^image\/(png|jpeg|webp)$/.test(f.type))mkOpen({file:f,title:/^image\.|^IMG|^ChatGPT/i.test(f.name)?'':f.name.replace(/\.\w+$/,'').replace(/[-_]+/g,' ')});else st.textContent='Use a PNG, JPG or WebP picture.'};pick.addEventListener('change',()=>{use(pick.files[0]);pick.value=''});
+  const drop=el('div','artdrop','Drop a picture here, tap to pick one, or paste a copied image');drop.tabIndex=0;drop.setAttribute('role','button');drop.addEventListener('click',()=>pick.click());drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick.click()}});
+  drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over')});drop.addEventListener('dragleave',()=>drop.classList.remove('over'));drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');use(e.dataTransfer.files[0])});drop.addEventListener('paste',e=>{const f=[...(e.clipboardData||{}).files||[]][0];if(f){e.preventDefault();use(f)}});
+  const st=el('p','note');st.setAttribute('aria-live','polite');box.append(drop,pick);
+  if(P.length){box.append(el('p','note','Or start from a design:'));const r=el('div','mkpicks');for(const p of P){const b=mkBtn('',()=>mkOpen({path:p.thumb,title:p.name}));const t=el('span');ghBlobUrl(p.thumb).then(u=>{t.style.backgroundImage='url("'+u+'")'}).catch(()=>{});b.append(t,el('em',null,p.name));r.append(b)}box.append(r)}
+  const d=el('details');d.append(el('summary',null,'Find any picture in the hub (mockups, layouts, posters)'));const f=el('div','mkfind'),i=el('input');i.type='search';i.placeholder='poster r3, hoodie mockup, yuki…';i.setAttribute('aria-label','Find a picture in the hub');const ul=el('ul','mklist');f.append(i,st,ul);d.append(f);let tm;const run=()=>mkFind(i.value,ul,st).catch(e=>{st.textContent='Could not read the hub ('+e.message+').'});i.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(run,200)});d.addEventListener('toggle',()=>{if(d.open)run()});box.append(d)}
+
 // ===== Collection picker (Kevin, Dec 15): Kevin taps the art he wants; "Lock in" saves the picks to the hub as a [kevin-picked] commit and Claude starts the project. =====
 let pkSel=null,pkFilter='all',pkKey='',pkEditing=false,pkShowAll=false;
 const PKF=[['all','All'],['vertical','Vertical'],['horizontal','Horizontal'],['square','Square'],['panoramic','Panoramic'],['claude',"Claude's picks"]];
@@ -1938,7 +2062,7 @@ function pkStoreKey(C){return 'wire.picks.'+C.id}
 function pkInit(C){if(pkSel&&pkSel.id===C.id)return;let saved=null;try{saved=JSON.parse(localStorage.getItem(pkStoreKey(C))||'null')}catch{}
   const locked=C.picks&&Array.isArray(C.picks.picked)?C.picks.picked:null;pkSel={id:C.id,set:new Set(saved||locked||[])};const n=document.getElementById('pknote');if(n&&C.picks&&C.picks.note&&!n.value)n.value=C.picks.note}
 function pkSave(C){try{localStorage.setItem(pkStoreKey(C),JSON.stringify([...pkSel.set]))}catch{}}
-function pkOpen(a){const b=document.getElementById('pkbox'),im=document.getElementById('pkimg');im.removeAttribute('src');document.getElementById('pkcap').textContent=a.title+(a.note?' · '+a.note:'');b.hidden=false;ghBlobUrl(a.file).then(u=>{im.src=u}).catch(()=>{document.getElementById('pkcap').textContent='Could not load the image.'})}
+function pkOpen(a){const b=document.getElementById('pkbox'),im=document.getElementById('pkimg');im.removeAttribute('src');document.getElementById('pkcap').textContent=a.title+(a.note?' · '+a.note:'');document.getElementById('pkcap').append(document.createElement('br'),mkBtn('Mark it up',()=>{b.hidden=true;mkOpen({path:a.file,title:a.title.replace(/ · /g,', ')})},'btn'));b.hidden=false;ghBlobUrl(a.file).then(u=>{im.src=u}).catch(()=>{document.getElementById('pkcap').textContent='Could not load the image.'})}
 document.addEventListener('click',e=>{if(e.target&&(e.target.id==='pkx'||e.target.id==='pkbox'))document.getElementById('pkbox').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const b=document.getElementById('pkbox');if(b)b.hidden=true}});
 function renderPicker(){const sec=document.getElementById('pickp');if(!sec||!DATA)return;const C=DATA.coll;
@@ -2188,7 +2312,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && to
 </nav>
 <script>
 (function(){const app=document.getElementById('app'),nav=document.getElementById('ptabs');if(!app||!nav)return;
-const map={launchp:'products',artsave:'send',pickp:'products',prodp:'products',testp:'test',stuckp:'today',needs:'today',delivp:'today',duetp:'hub',crew:'today',score:'today',reviewp:'today',working:'today',tasksp:'tasks',donep:'tasks',readyp:'send'};
+const map={launchp:'products',artsave:'send',mkup:'send',pickp:'products',prodp:'products',testp:'test',stuckp:'today',needs:'today',delivp:'today',duetp:'hub',crew:'today',score:'today',reviewp:'today',working:'today',tasksp:'tasks',donep:'tasks',readyp:'send'};
 for(const e of app.children){if(e.id==='wires'||e.tagName==='HEADER'||e.id==='newbar'||e.id==='spaces')continue;let t=map[e.id];
  if(!t){if(e.classList.contains('waiting'))t='today';else if(e.classList.contains('msg'))t='send';else t='hub'}e.dataset.tab=t}
 let cur='today';try{cur=localStorage.getItem('wire.ptab')||'today'}catch{}
