@@ -723,6 +723,7 @@ html body .wtrunk.r2,html body .wtap.r2{box-shadow:0 0 6px var(--r2)} html body 
 .lsteps li.kevin{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}.lsteps li.kevin .ic{background:var(--gold);color:#1a1300;border-color:var(--gold)}
 .lsteps li.doing .ic{border-color:var(--accent);color:var(--accent)}
 .lsteps .lt{font-weight:650;color:var(--ink)}.lsteps .ln{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}.lsteps .lw{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+@media (max-width:820px){.lsteps li{grid-template-columns:28px minmax(0,1fr)}.lsteps .lw{grid-column:2;white-space:normal}.ltable{min-width:0!important;font-size:12.5px}.ltable th,.ltable td{padding:7px 4px}.ltable th:nth-child(5),.ltable td:nth-child(5){display:none}.ltable tr.sugg td:nth-child(4)::after{content:'*'!important}}
 .ltable-w{overflow-x:auto}.ltable{width:100%;border-collapse:collapse;font-size:13px;min-width:460px}.ltable th,.ltable td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}.ltable th:first-child,.ltable td:first-child{text-align:left}
 .ltable th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}.ltable td.pos{color:var(--accent);font-weight:700}.ltable td.neg{color:#ff6b6b;font-weight:700}
 .ltable tr.sugg td:nth-child(4)::after{content:' (suggested)';color:var(--muted);font-weight:400;font-size:11px}
@@ -753,9 +754,10 @@ html body .wtrunk.r2,html body .wtap.r2{box-shadow:0 0 6px var(--r2)} html body 
 .mkwho{display:flex;flex-wrap:wrap;gap:6px}.mkside p{margin:0}.mkout{border:1px solid var(--line);border-radius:10px;padding:11px;display:grid;gap:9px}.mkout h4{margin:0;font-size:15px}.mkout .mkgrp{flex-wrap:wrap;gap:6px}
 @media (max-width:820px){.mkx{grid-template:auto minmax(0,46dvh) minmax(0,1fr)/minmax(0,1fr)}.mkside{border-left:0;border-top:1px solid var(--line)}.mkx textarea,.mkx input[type=text]{font-size:16px}.mkbar{padding:8px;gap:6px}.mkx .mkbar button{padding:0 11px}}
 
+@media (max-width:820px){html body .chip,html body .artrow button,html body .rdfiles button,html body .ptoggle,html body .pkzoom,html body #pkshow,html body .rd button,html body .cw button{min-height:38px}html body .pkzoom{min-width:38px}html body #app summary{padding:9px 0}html body #forget,html body #pair{min-height:38px}}
 /* ---------- Product pipeline: the level map ---------- */
 #prodp{--sec:var(--gold)}
-.ptrack{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:4px 0 14px}
+.ptrack{position:relative;display:grid;grid-template-columns:repeat(var(--stages,6),minmax(0,1fr));gap:4px;margin:4px 0 14px}
 .ptrack::before{content:"";position:absolute;left:7%;right:7%;top:27px;height:2px;background:linear-gradient(90deg,var(--accent),var(--claude));opacity:.45;box-shadow:0 0 8px var(--accent)}
 .pnode{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;justify-items:center;gap:4px;padding:2px 0 4px;border-radius:4px;min-width:0}
 .pnode .pn-c{position:relative;display:grid;place-items:center;width:54px;height:54px;max-width:100%;aspect-ratio:1;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);
@@ -825,7 +827,7 @@ html body .wtrunk.r2,html body .wtap.r2{box-shadow:0 0 6px var(--r2)} html body 
 </style>
 
 
-<script>/*build*/const WIRE_BUILD='20261223233204';
+<script>/*build*/const WIRE_BUILD='20261224002436';
 (function(){try{const k='wire.reloadedFor';fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/WIRE_BUILD='(\d+)'/);if(m&&m[1]!==WIRE_BUILD&&sessionStorage.getItem(k)!==m[1]){sessionStorage.setItem(k,m[1]);location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}catch{}})();</script>
 </head>
 <body>
@@ -869,7 +871,7 @@ html body .wtrunk.r2,html body .wtap.r2{box-shadow:0 0 6px var(--r2)} html body 
     <div class="lhead"><div class="lcount" id="lcount"></div><div class="lprog"><div class="lbar"><i id="lbar"></i></div><span id="lprogt"></span></div></div>
     <ol class="lsteps" id="lsteps"></ol>
     <h3 class="psub" id="lmoney-h">Money per item</h3>
-    <div class="ltable-w"><table class="ltable" id="lmoney"></table></div>
+    <div class="ltable-w" tabindex="0"><table class="ltable" id="lmoney"></table></div>
     <p class="note" id="lnote"></p>
   </section>
 
@@ -991,7 +993,7 @@ html body .wtrunk.r2,html body .wtap.r2{box-shadow:0 0 6px var(--r2)} html body 
       <textarea id="mtext" rows="3" maxlength="2000" placeholder="Write to an agent. It goes to their hub inbox as from you." aria-label="Message to the agent"></textarea>
       <div class="mrow"><button class="sbtn" type="submit" id="msend">Send</button><span class="note" id="mnote" aria-live="polite"></span></div>
     </form>
-    <p class="hint">It lands in the agent's hub inbox (R2: INBOX-R2.md, others: inbox/&lt;agent&gt;.md). Then tell that chat "check the hub". Approvals for spending, publishing and releases still go in the agent's own chat.</p>
+    <p class="hint">It lands in the agent's hub inbox (R2: INBOX-R2.md, Claude: INBOX-CLAUDE.md, others: inbox/&lt;agent&gt;.md). Then tell that chat "check the hub". Approvals for spending, publishing and releases still go in the agent's own chat.</p>
   </section>
 
   <section class="working" id="working" aria-label="Working on now" aria-live="polite"></section>
@@ -999,7 +1001,6 @@ html body .wtrunk.r2,html body .wtap.r2{box-shadow:0 0 6px var(--r2)} html body 
   <section class="panel waiting" aria-labelledby="wait-h">
     <h2 id="wait-h">Waiting on you</h2>
     <ul class="todo" id="waiting"></ul>
-    <p class="hint"><b>Enable check-offs:</b> your GitHub token needs <i>Contents: Read and write</i> on kevin-r2-claude-hub only. If yours is read-only, use "Remove token" at the bottom and paste a new one. A check-off only says you finished the task. Approvals still go to R2 directly.</p>
   </section>
 
   <section class="panel search" aria-labelledby="search-h">
@@ -1129,7 +1130,7 @@ async function commitDetail(sha) {
   const cl = (c.files || []).find(f => f.filename === 'CHANGELOG.md');
   const added = cl && cl.patch ? cl.patch.split('\n').filter(l => l.startsWith('+') && !l.startsWith('+++') && l.includes(' | ')).map(l => l.slice(1)) : [];
   const d = { files, added };
-  commitCache[sha] = d; store.set('wire.commits', commitCache);
+  commitCache[sha] = d; const ck = Object.keys(commitCache); if (ck.length > 260) for (const k of ck.slice(0, ck.length - 200)) delete commitCache[k]; store.set('wire.commits', commitCache);
   return d;
 }
 
@@ -1144,7 +1145,7 @@ async function loadCodex(){const out=[],seen=new Set();let denied=0;
       for(const [bn,c] of lists.flat()){if(seen.has(c.sha))continue;seen.add(c.sha);const t=c.commit.message.split('\n')[0];
         out.push({actor:'Codex',sub,kind:'code',t:c.commit.author.date,title:label+': '+t,detail:t+'  ·  '+repo+' branch '+bn,links:[{label:'view commit',href:'https://github.com/'+OWNER+'/'+repo+'/commit/'+c.sha}]})}}
     catch(e){if(e.message==='auth'||e.message==='not-found')denied++}}
-  codexNote=denied?'To see all Codex work here, give your Wire token read access to the Kortana and jackie-source repos.':'';return out}
+  codexNote=denied?'To see all Codex work here, give your Wire token read access to the Kortana and kevin-products repos.':'';return out}
 async function load() {
   const commits = await gh('/commits?sha=main&per_page=100');
   const head = commits[0] && commits[0].sha; hubHead = head || hubHead;
@@ -1172,7 +1173,8 @@ async function load() {
     }
     if (!links.length) for (const f of files) if (/^(reports|reviews|briefs|decisions)\//.test(f)) links.push({ label: f.split('/').pop().replace('.md', ''), href: BLOB + f });
     const kind = files.length === 1 && files[0] === 'STATUS.md' ? 'status' : files.some(f => f.startsWith('reviews/')) ? 'review' : files.some(f => f.startsWith('reports/')) ? 'report' : files.some(f => f.startsWith('briefs/')) ? 'brief' : files.some(f => f.startsWith('decisions/')) ? 'decision' : files.includes('INBOX-R2.md') ? 'inbox' : 'update';
-    events.push({ actor, relayed, kind, t: when, title: subj, detail, links: links.slice(0, 3), files, sha: c.sha });
+    let sub; if (/^\[kevin-/i.test(subj)) actor = 'Kevin'; else if (actor === 'R2') { const cw = subj.match(/^(?:\[[\w-]+\]\s*)?(Codex-[PK])\b/i); if (cw) { actor = 'Codex'; sub = cw[1].replace(/^codex-(\w)/i, (a, x) => 'Codex-' + x.toUpperCase()); } }
+    events.push({ actor, sub, relayed, kind, t: when, title: subj, detail, links: links.slice(0, 3), files, sha: c.sha });
   }
   const cx = await loadCodex(); for (const e of cx) events.push(e);
   events.sort((a, b) => b.t.localeCompare(a.t));
@@ -1366,7 +1368,7 @@ function renderTests(){if(!DATA)return;const ul=document.getElementById('testlis
     no.addEventListener('click',()=>{if(tx.querySelector('.tfail'))return;const fx=el('div','tfail');const inp=document.createElement('input');inp.placeholder='What went wrong? (page, step, what you saw)';const sv=el('button','open','Save');sv.type='button';sv.addEventListener('click',()=>{if(!inp.value.trim()){inp.focus();return}save(false,inp.value.trim())});fx.append(inp,sv);tx.append(fx);inp.focus()});
     bx.append(ok,no);tx.append(st);li.append(el('span','k test','Test'),tx,bx);ul.append(li)}
   const d=document.getElementById('testdone');if(d)d.textContent=T.recent.length?'Recent: '+T.recent.slice(0,3).join(' · '):'';
-  const bd=document.getElementById('bd-test');if(bd){bd.textContent=T.items.length;bd.classList.toggle('on',T.items.length>0)}}
+  const bd=document.getElementById('bd-test');if(bd){const nt=T.items.filter(t=>!/when (they|it) arrives?/i.test(JSON.stringify(t))).length;bd.textContent=nt;bd.classList.toggle('on',nt>0)}}
 // ---- Stuck (BLOCKERS.md), Deliveries + review status, Duet feed (Kevin, Nov 26) ----
 // BLOCKERS.md line: "- [ ] **Agent** — what is stuck // needs: who or what unblocks it // since: YYYY-MM-DD"
 function parseBlockers(md){const open=(md||'').split(/^## Resolved\s*$/m)[0];return open.split('\n').filter(l=>/^- \[ \] \*\*/.test(l)).map(l=>{const m=l.match(/^- \[ \] \*\*(.+?)\*\*\s*[—–-]\s*(.*)$/);if(!m)return null;const o={raw:l,who:m[1].trim(),what:'',needs:'',since:''};const ps=m[2].split(/\s*\/\/\s*/);o.what=ps[0].trim();for(const q of ps.slice(1)){const k=q.match(/^(needs|since):\s*(.*)$/i);if(k)o[k[1].toLowerCase()]=k[2].trim()}return o}).filter(Boolean)}
@@ -1380,11 +1382,11 @@ function whoOf(subj,files){const m=subj.match(/^\s*(Claude-J|Claude-F|Codex-P|Co
 function buildDeliveries(commits,events){const byTitle={};for(const e of events)if(e.title)byTitle[e.title]=e;const out=[];
   for(const c of commits){const subj=c.commit.message.split('\n')[0];if(c.commit.author.name==='Claude'||!/\[for-claude\]/i.test(subj))continue;const s7=c.sha.slice(0,7);const t=c.commit.author.date;
     const rv=commits.find(x=>x.commit.author.name==='Claude'&&x.commit.author.date>=t&&x.commit.message.includes(s7));let st='wait',said='';
-    if(rv){const m=rv.commit.message;const i=m.indexOf(s7);const seg=m.slice(i).split(/[;,\n]/)[0];said=seg.replace(s7,'').replace(/^[\s:·-]+/,'').trim();st=/\bFIX(ES)?\b|\bREDO\b|fixes before|send(s)? back/i.test(seg)?'fix':/\bPASS/i.test(seg)?'pass':'seen'}
+    if(rv){const m=rv.commit.message;const i=m.indexOf(s7);const seg=m.slice(i).split(/[;,\n]/)[0];said=seg.replace(s7,'').replace(/^[\s:·-]+/,'').trim();if(!/[a-z]/i.test(said)){const ln=m.split('\n').find(q=>q.includes(s7))||'';const pre=ln.slice(0,ln.indexOf(s7)).replace(/[\s(]+$/,'').replace(/^\[review\]\s*(Claude:\s*)?/i,'');said=pre;}st=/\bFIX(ES)?\b|\bREDO\b/.test(said)?'fix':/\bPASS/.test(said)?'pass':/\bFIX(ES)?\b|\bREDO\b|fixes before|send(s)? back/i.test(seg)?'fix':/\bPASS/i.test(seg)?'pass':'seen'}
     else{const ag=(subj.match(/\b(R2|Codex-[PKJ]|Claude-[JF])\b/)||[])[1];const rv2=ag&&commits.find(x=>x.commit.author.name==='Claude'&&x.commit.author.date>=t&&/^\[review\]/i.test(x.commit.message)&&x.commit.message.split('\n')[0].includes(ag));if(rv2){st='seen';said=rv2.commit.message.split('\n')[0].replace(/^\[review\]\s*(Claude:\s*)?/i,'')}}
     const ev=byTitle[subj]||{};out.push({s7,t,st,who:whoOf(subj.replace(/\[for-claude\]\s*/i,''),ev.files),title:subj.replace(/\[for-claude\]\s*/i,''),rv:said,link:'https://github.com/'+OWNER+'/'+REPO+'/commit/'+c.sha});if(out.length>=10)break}
   return out}
-function ago(t){const m=Math.round((Date.now()-new Date(t).getTime())/60000);return m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'}
+function agoAt(t){return ago(Date.now()-new Date(t).getTime())}
 function renderStuck(){if(!DATA)return;const sec=document.getElementById('stuckp');if(!sec)return;const B=DATA.blockers||[];sec.hidden=!B.length;const ul=document.getElementById('stucklist');ul.replaceChildren();
   for(const b of B){const li=el('li');const tx=el('div','tx',b.who+' is stuck: '+b.what);if(b.needs)tx.append(el('small',null,'Needs: '+b.needs));if(b.since)tx.append(el('small',null,'Since '+b.since));const st=el('small','note');tx.append(st);
     const bx=el('div','btns');const cp=el('button','open','Copy note');cp.type='button';cp.addEventListener('click',async()=>{const txt='check the hub: '+b.who+' is blocked on "'+b.what+'". See BLOCKERS.md.';try{await navigator.clipboard.writeText(txt);st.textContent='Copied.'}catch{st.textContent=txt}});
@@ -1393,12 +1395,12 @@ function renderStuck(){if(!DATA)return;const sec=document.getElementById('stuckp
   const bd=document.getElementById('bd-today');if(bd&&B.length)bd.classList.add('on')}
 function renderDeliv(){if(!DATA)return;const ul=document.getElementById('delivlist');if(!ul)return;ul.replaceChildren();const D=DATA.deliveries||[];
   if(!D.length)ul.append(el('li','empty','No agent deliveries yet.'));const lab={wait:'Waiting for Claude',pass:'PASS',fix:'FIX',seen:'Reviewed'};
-  for(const d of D){const li=el('li');const tx=el('div','tx',d.title);tx.append(el('small',null,d.who+' · '+ago(d.t)+(d.rv?' · Claude: '+d.rv.slice(0,110):'')));const a=el('a','open','Open');a.href=d.link;a.target='_blank';a.rel='noopener';const bx=el('div','btns');bx.append(a);li.append(el('span','k rs-'+d.st,lab[d.st]),tx,bx);ul.append(li)}}
+  for(const d of D){const li=el('li');const tx=el('div','tx',d.title);tx.append(el('small',null,d.who+' · '+agoAt(d.t)+(d.rv?' · Claude: '+d.rv.slice(0,110):'')));const a=el('a','open','Open');a.href=d.link;a.target='_blank';a.rel='noopener';const bx=el('div','btns');bx.append(a);li.append(el('span','k rs-'+d.st,lab[d.st]),tx,bx);ul.append(li)}}
 function renderDuet(){if(!DATA)return;const ul=document.getElementById('duetlist');if(!ul)return;ul.replaceChildren();const D=DATA.duet||[];const sec=document.getElementById('duetp');const nd=D.map(d=>Date.parse(((d.t+' '+d.text).match(/\d{4}-\d{2}-\d{2}/)||[''])[0])).filter(x=>x).sort((a,b)=>a-b).pop();if(sec)sec.hidden=!D.length||(!nd||Date.now()-nd>5*864e5);/* Duet not on the current work: hide unless it wrote in the last 5 days (Dec 21) */if(!D.length){ul.append(el('li','empty','No Duet entries copied yet.'));return}
   for(const d of D){const li=el('li');const tx=el('div','tx',d.text.replace(/https?:\S+/g,'').trim().slice(0,260));if(d.t)tx.append(el('small',null,d.t));li.append(el('span','k duet','Duet'),tx);ul.append(li)}}
 // Message any agent: R2 keeps INBOX-R2.md; everyone else gets inbox/<Agent>.md (newest on top).
 const MSG_TO=['R2','Codex-P','Codex-K','Claude'];
-async function sendToAgent(agent,title,body){if(agent==='R2')return sendToInbox(title,body,'[kevin-msg]');const path='inbox/'+agent+'.md';const stamp=prStamp();const hm=stamp.slice(0,10)+' '+stamp.slice(11,16);const safe=title.replace(/[\r\n#]/g,' ').slice(0,80);
+async function sendToAgent(agent,title,body){if(agent==='R2')return sendToInbox(title,body,'[kevin-msg]');if(agent==='Claude')return sendToClaude(title,body);const path='inbox/'+agent+'.md';const stamp=prStamp();const hm=stamp.slice(0,10)+' '+stamp.slice(11,16);const safe=title.replace(/[\r\n#]/g,' ').slice(0,80);
   const item='## '+hm+' · '+safe+' (Kevin via Reactor Core)\n\nStatus: **New**\n\n'+body.trim()+'\n\n---\n';
   await withRetry(async()=>{let f=null;try{f=await getFile(path)}catch(e){if(e.message!=='not-found')throw e}
     const head='# Inbox for '+agent+'\n\nKevin writes here from Reactor Core. Read it on every "check the hub": do the New items, then change Status to **Done** (or **Taken**) and say so in your report. Approvals for publishing, spending and releases still come in your own chat.\n\n---\n';
@@ -1641,7 +1643,7 @@ function parseScore(md){if(!/^## Scoreboard\s*$/m.test(md))return null;const out
 function renderScore(){if(!DATA)return;const box=document.getElementById('score');box.replaceChildren();const s=DATA.score;if(!s||!s.length)return;
   const srcs=s.filter(t=>/^sources?$/i.test(t.label));for(const t of s.filter(t=>!/^sources?$/i.test(t.label))){const main=/^sales/i.test(t.label);const long=!main&&t.value.length>16;const d=el('div','tile'+(main?' main':'')+(long?' long':''));d.append(el('div','lab',t.label),el('div','val',t.value));if(long||(t.sub||'').length>70){d.classList.add('clamp');d.tabIndex=0;d.title='Tap to show all';const tg=()=>d.classList.toggle('open');d.addEventListener('click',tg);d.addEventListener('keydown',e=>{if(e.key==='Enter')tg()})}
     if(main){const m=t.value.match(/(\d+)\s*\/\s*(\d+)/);const dl=Math.ceil((new Date('2026-11-30T23:59:59-04:00')-Date.now())/864e5);
-      d.append(el('div','sub',(t.sub?t.sub+' · ':'')+(dl>0?dl+' days left':'deadline passed')));if(m){const b=el('div','bar');const i=el('i');i.style.width=Math.min(100,100*m[1]/m[2])+'%';b.append(i);d.append(b)}}
+      d.append(el('div','sub',(t.sub?t.sub+' · ':'')+(dl>0?dl+' days left':'')));if(m){const b=el('div','bar');const i=el('i');i.style.width=Math.min(100,100*m[1]/m[2])+'%';b.append(i);d.append(b)}}
     else if(t.sub)d.append(el('div','sub',linkMd(t.sub)[0].replace(/\(\s*\)/g,'')));box.append(d)}
   if(srcs.length){const f=el('div','score-src');f.append(el('span',null,'Sources:'));for(const t of srcs){for(const l of (t.links||[])){const a=el('a',null,l.label);a.href=l.href;a.target='_blank';a.rel='noopener';f.append(a)}if(!(t.links||[]).length)f.append(el('span',null,t.value))}box.append(f)}}
 // review images: STATUS "## Review images" lines "- **Question** — detail [A label](path.png) [B label](path.jpg)"
@@ -1822,7 +1824,7 @@ function renderDone(){if(!DATA)return;const day=prDay(Date.now()-doneDay*864e5);
   const items=(DATA.events||[]).filter(e=>prDay(e.t)===day).map(e=>{const d=doneItem(e);return d?{...d,t:e.t}:null}).filter(Boolean);
   const key=day+doneAll+JSON.stringify(items.map(i=>i.t+i.what));if(key===doneKey)return;doneKey=key;
   const cnt=document.getElementById('dcount');cnt.replaceChildren();
-  for(const w of ['R2','Codex-K','Codex-J','Codex-P','Claude-J','Claude-F','Claude','Kevin']){const n=items.filter(i=>i.who===w).length;if(!n&&/^Codex-/.test(w)&&!items.some(i=>/^Codex/.test(i.who)))continue;const d=el('span','dc '+(w.startsWith('Codex')?'Codex':w));d.append(el('b',null,String(n)),document.createTextNode(w));cnt.append(d)}
+  for(const w of ['R2','Codex-P','Codex-K','Claude','Kevin']){const n=items.filter(i=>i.who===w).length;if(!n&&/^Codex-/.test(w)&&!items.some(i=>/^Codex/.test(i.who)))continue;const d=el('span','dc '+(w.startsWith('Codex')?'Codex':w));d.append(el('b',null,String(n)),document.createTextNode(w));cnt.append(d)}
   const ol=document.getElementById('donelist');ol.replaceChildren();
   const lim=doneAll?60:12;for(const i of items.slice(0,lim)){const li=el('li',i.who.startsWith('Codex')?'Codex':i.who);li.append(el('span','tm',fmtTime.format(new Date(i.t))),el('span','w',i.who));
     const wt=el('span','wt');if(i.link){const a=el('a',null,i.what);a.href=i.link.href;a.target='_blank';a.rel='noopener';wt.append(a)}else wt.textContent=i.what;li.append(wt);ol.append(li)}
@@ -1839,6 +1841,8 @@ function parseReady(md){if(!/^## Ready to send\s*$/m.test(md))return [];const ou
 // ===== Product pipeline (Kevin, Dec 9): products move through stages like levels. Data: products/products.json, kept by Claude on every review. =====
 function parseProducts(txt){if(!txt)return null;try{const d=JSON.parse(txt);return d&&Array.isArray(d.products)?d:null}catch(e){console.error('products.json',e);return null}}
 const PTHUMB=new Map();let prodStage='all',prodOpen='',prodKey='';
+const thumbPath=p=>'collections/thumbs/'+p.replace(/\//g,'__').replace(/\.\w+$/,'')+'.jpg';
+function ghThumb(path){return ghBlobUrl(thumbPath(path)).catch(()=>ghBlobUrl(path))}
 async function ghBlobUrl(path){if(PTHUMB.has(path))return PTHUMB.get(path);
   const pr=(async()=>{const r=await fetch(API+'/contents/'+path+'?ref=main',{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github.raw','X-GitHub-Api-Version':'2022-11-28'}});API_CALLS++;if(!r.ok)throw new Error('HTTP '+r.status);return URL.createObjectURL(await r.blob())})();
   PTHUMB.set(path,pr);pr.catch(()=>PTHUMB.delete(path));return pr}
@@ -1847,7 +1851,7 @@ function prodState(p){const rd=prodReady(p).filter(r=>r.tier!=='WAIT');if(rd.len
 const PSTATE={kevin:['YOUR MOVE','gold'],claude:['CLAUDE REVIEWING','mag'],agent:['IN PROGRESS','cyan'],none:['IDLE','dim']};
 function renderProducts(){const sec=document.getElementById('prodp');if(!sec||!DATA)return;const P=DATA.products;
   const key=JSON.stringify([P,(DATA.ready||[]).map(r=>r.n+r.title),prodStage,prodOpen]);if(key===prodKey)return;prodKey=key;
-  const track=document.getElementById('ptrack'),grid=document.getElementById('pgrid'),live=document.getElementById('plive'),stats=document.getElementById('pstats'),note=document.getElementById('pnote');
+  document.getElementById('ptrack').style.setProperty('--stages',(P&&P.stages||[]).length||6);const track=document.getElementById('ptrack'),grid=document.getElementById('pgrid'),live=document.getElementById('plive'),stats=document.getElementById('pstats'),note=document.getElementById('pnote');
   track.replaceChildren();grid.replaceChildren();live.replaceChildren();stats.replaceChildren();
   if(!P){note.textContent='No product list yet (products/products.json in the hub).';return}
   const S=P.stages,idx=Object.fromEntries(S.map((s,i)=>[s.id,i])),items=P.products;
@@ -1868,8 +1872,8 @@ function renderProducts(){const sec=document.getElementById('prodp');if(!sec||!D
   for(const x of rest){const t=el('button','ptile');t.type='button';t.title=x.p.name;const im=el('div','pimg');t.append(im,el('span','pt-n',x.p.name),el('span','pt-p',(x.p.price||'')+(x.p.etsy?' · LIVE':'')));
     prodThumb(x.p,im);t.addEventListener('click',()=>{prodOpen=prodOpen===x.p.id?'':x.p.id;prodKey='';renderProducts();document.getElementById('pc-'+x.p.id)?.scrollIntoView({block:'nearest',behavior:'smooth'})});live.append(t);if(prodOpen===x.p.id)grid.append(prodCard(x,S,idx))}
   if(prodOpen&&rest.some(x=>x.p.id===prodOpen))document.getElementById('pact-h').hidden=false;
-  note.textContent='Stages updated by Claude '+(P.updated?ago(P.updated):'')+'. "Your move" also lights up by itself when a Ready line for that product is waiting.'}
-function prodThumb(p,box){if(!p.thumb){box.classList.add('none');box.append(el('span','pi-q','?'));return}ghBlobUrl(p.thumb).then(u=>{const i=new Image();i.alt='';i.decoding='async';i.src=u;box.append(i)}).catch(()=>box.classList.add('none'))}
+  note.textContent='Stages updated by Claude '+(P.updated?agoAt(P.updated):'')+'. "Your move" also lights up by itself when a Ready line for that product is waiting.'}
+function prodThumb(p,box){if(!p.thumb){box.classList.add('none');box.append(el('span','pi-q','?'));return}ghThumb(p.thumb).then(u=>{const i=new Image();i.alt='';i.decoding='async';i.src=u;box.append(i)}).catch(()=>box.classList.add('none'))}
 function prodCard(x,S,idx){const p=x.p,[lbl,tone]=PSTATE[x.state]||PSTATE.none,open=prodOpen===p.id;
   const c=el('article','pcard t-'+tone+(open?' open':'')+(x.live?' islive':''));c.id='pc-'+p.id;
   const im=el('div','pimg');prodThumb(p,im);if(x.live)im.append(el('span','pbadge live','LIVE'));
@@ -1877,7 +1881,7 @@ function prodCard(x,S,idx){const p=x.p,[lbl,tone]=PSTATE[x.state]||PSTATE.none,o
   const top=el('div','ptop');top.append(el('span','pstate',lbl),el('span','pprice',p.price||''));
   body.append(top,el('h4','pname',p.name));
   // level bar: 7 segments
-  const bar=el('div','plvl');bar.setAttribute('aria-label','Stage '+(x.si+1)+' of '+S.length+': '+S[x.si].label);S.forEach((s,i)=>{const seg=el('i',i<x.si?'done':i===x.si?'cur':'');bar.append(seg)});
+  const bar=el('div','plvl');bar.setAttribute('role','img');bar.setAttribute('aria-label','Stage '+(x.si+1)+' of '+S.length+': '+S[x.si].label);S.forEach((s,i)=>{const seg=el('i',i<x.si?'done':i===x.si?'cur':'');bar.append(seg)});
   body.append(bar,el('div','pstage','STAGE '+(x.si+1)+'/'+S.length+' · '+S[x.si].label.toUpperCase()));
   for(const f of p.flags||[])body.append(el('div','pflag',f));
   const rd=prodReady(p);
@@ -1912,7 +1916,7 @@ function renderLaunch(){const sec=document.getElementById('launchp');if(!sec||!D
     const hr=el('tr');for(const h of ['Item','Make','Ship','Price','Fees','Profit'])hr.append(el('th',null,h));T.append(hr);
     for(const it of items){const tr=el('tr',it.suggested?'sugg':null);const f=it.price!=null?fee(+it.price):null;const pr=it.price!=null?(+it.price)-(+it.cost||0)-(+it.ship||0)-(f||0):null;
       tr.append(el('td',null,it.item),el('td',null,money(it.cost)),el('td',null,money(it.ship)),el('td',null,money(it.price)),el('td',null,f==null?'—':money(f)),el('td',pr==null?null:pr>=0?'pos':'neg',pr==null?'—':money(pr)));T.append(tr)}}
-  document.getElementById('lnote').textContent=(L.note||'')+(L.updated?' · Updated by Claude '+ago(L.updated):'')}
+  document.getElementById('lnote').textContent=(items.some(x=>x.suggested)?'* suggested price. ':'')+(L.note||'')+(L.updated?' · Updated by Claude '+agoAt(L.updated):'')}
 
 // ===== Save art to the hub (Kevin, Dec 21): Art lines say "Kevin saves it as NAME in FOLDER". Done on such a line adds it to ART-TO-SAVE.md, so the saver shows on every device until the files are in. =====
 function artTargets(text){const t=(text||'').replace(/`/g,'');const k=t.search(/\bsaves? (?:it|them|the best|the final|the image|both|each)\b/i);if(k<0)return null;
@@ -1958,7 +1962,7 @@ function renderArtSave(){const sec=document.getElementById('artsave');if(!sec||!
 
 // ===== Mark up a design (Kevin, Dec 23: "mark an exact spot and add a note and send that to each chat"). Saves the marked picture and numbered notes to reports/assets/markups/, then messages each agent. =====
 const MK_WHO=[['Art','Art chat'],['Codex-P','Codex-P'],['R2','R2'],['Codex-K','Codex-K'],['Claude','Claude']];
-const MK_RED='#ff2d55';let MK=null,mkTree=null;
+const MK_RED='#ff2d55';let MK=null,mkTree=null,mkTreeAt='';
 const mkBtn=(t,f,c)=>{const b=el('button',c||null,t);b.type='button';b.addEventListener('click',f);return b};
 function mkSlug(t){return (t||'design').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)||'design'}
 function mkCenter(m){if(m.t==='pin')return [m.x,m.y];if(m.t==='box')return [m.x+m.w/2,m.y+m.h/2];const xs=m.p.map(q=>q[0]),ys=m.p.map(q=>q[1]);return [(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2]}
@@ -1976,9 +1980,15 @@ function mkText(who,o){const L=['CORRECTIONS FROM KEVIN: '+o.title,''];const n=o
   else if(who==='Claude')L.push('Check these against the corrected file when it comes back.');
   else L.push('Save the corrected version as a new file, answer each number with what you changed, and push it [for-claude] for review. This does not approve publishing, spending or live store changes.');
   return L.join('\n')}
-function mkOpen(src){const u=document.getElementById('mkx');if(u)u.remove();
-  MK={title:src.title||'',path:src.path||'',file:src.file||null,url:'',W:0,H:0,marks:[],mode:'pin',zoom:1,who:new Set(),extra:'',sent:null};mkBuild();
-  const go=async()=>{MK.url=src.file?URL.createObjectURL(src.file):await ghBlobUrl(src.path);const im=MK.img;im.onload=()=>{MK.W=im.naturalWidth;MK.H=im.naturalHeight;MK.say('Tap the picture where something is wrong.');mkFit();mkDraw()};im.onerror=()=>MK.say('This file could not be shown as a picture.');im.src=MK.url};
+const MK_DRAFT='wire.mkdraft',MK_SENT='wire.mksent';
+let mkSaveT=0;function mkKeep(){clearTimeout(mkSaveT);mkSaveT=setTimeout(()=>{if(!MK||MK.sent)return;if(!MK.marks.length&&!MK.extra){store.del(MK_DRAFT);return}store.set(MK_DRAFT,{title:MK.title,path:MK.path,isFile:!!MK.file,marks:MK.marks,extra:MK.extra,who:[...MK.who],dir:MK.dir||'',done:[...(MK.done||[])]});if(MK.file&&!MK.kept){MK.kept=true;idb.set('mkdraft',MK.file)}},250)}
+function mkDrop(){clearTimeout(mkSaveT);store.del(MK_DRAFT);idb.set('mkdraft',null);const x=document.getElementById('mkx');if(x)x.remove();document.body.style.overflow='';MK=null}
+function mkWaiting(){if(MK&&!MK.sent&&(MK.marks.length||MK.extra))return {title:MK.title,n:MK.marks.length,live:true};const d=store.get(MK_DRAFT,null);return d&&d.marks?{title:d.title,n:d.marks.length,d}:null}
+async function mkResumeAny(){const w=mkWaiting();if(!w)return;if(w.live&&document.getElementById('mkx'))return mkResume();const d=w.d;let file=null;if(d.isFile){file=await idb.get('mkdraft');if(!file){mkDrop();renderMarkup(true);return}}mkOpen({title:d.title,path:d.path,file,draft:d,force:true})}
+function mkOpen(src){const w0=mkWaiting();if(w0&&!src.force){mkAsk={src,w:w0};renderMarkup(true);try{document.querySelector('#ptabs [data-t="send"]').click()}catch{}setTimeout(()=>document.getElementById('mkup').scrollIntoView({block:'start'}),60);return}mkAsk=null;
+  const u=document.getElementById('mkx');if(u)u.remove();
+  MK={title:src.title||'',path:src.path||'',file:src.file||null,url:'',W:0,H:0,marks:[],mode:'pin',zoom:1,who:new Set(),extra:'',sent:null};if(src.draft){const d=src.draft;MK.marks=d.marks||[];MK.extra=d.extra||'';MK.who=new Set(d.who||[]);MK.dir=d.dir||'';MK.done=new Set(d.done||[])}mkBuild();
+  const go=async()=>{MK.url=src.file?URL.createObjectURL(src.file):await ghBlobUrl(src.path);const im=MK.img;im.onload=()=>{MK.W=im.naturalWidth;MK.H=im.naturalHeight;if(!MK.sent)MK.say('Tap the picture where something is wrong.');mkFit();mkDraw()};im.onerror=()=>MK.say('This file could not be shown as a picture.');im.src=MK.url};
   MK.say('Loading the picture…');go().catch(e=>MK.say('Could not load the picture ('+e.message+').'));renderMarkup(true)}
 function mkFit(){if(!MK||!MK.W)return;const sw=MK.stage.clientWidth,sh=MK.stage.clientHeight;MK.base=Math.min(sw,sh*MK.W/MK.H);MK.wrap.style.width=Math.round(MK.base*MK.zoom)+'px'}
 function mkZoom(f){const s=MK.stage,cx=(s.scrollLeft+s.clientWidth/2)/Math.max(1,MK.wrap.offsetWidth),cy=(s.scrollTop+s.clientHeight/2)/Math.max(1,MK.wrap.offsetHeight);MK.zoom=Math.min(12,Math.max(1,MK.zoom*f));mkFit();s.scrollLeft=cx*MK.wrap.offsetWidth-s.clientWidth/2;s.scrollTop=cy*MK.wrap.offsetHeight-s.clientHeight/2;mkDraw()}
@@ -1989,7 +1999,7 @@ function mkDraw(live){if(!MK||!MK.W)return;const NS='http://www.w3.org/2000/svg'
   [...MK.marks,...(live?[live]:[])].forEach((m,i)=>{shape(m,'#fff',6);shape(m,MK_RED,3);if(m===live)return;const [ax,ay]=mkAnchor(m),g=add('g',{class:'bd','data-i':i});
     add('circle',{cx:ax*W,cy:ay*H,r:22*k,fill:'transparent'},g);add('circle',{cx:ax*W,cy:ay*H,r:13*k,fill:MK_RED,stroke:'#fff','stroke-width':2.5*k},g);
     const t=add('text',{x:ax*W,y:ay*H,'text-anchor':'middle','dominant-baseline':'central',fill:'#fff','font-size':14*k,'font-weight':700,'font-family':'system-ui,sans-serif'},g);t.textContent=i+1})}
-function mkNotes(focus){const b=MK.notes;b.replaceChildren();MK.marks.forEach((m,i)=>{const r=el('div','mknote');const ta=el('textarea');ta.rows=2;ta.maxLength=600;ta.value=m.note;ta.placeholder='What should change here?';ta.setAttribute('aria-label','Note for mark '+(i+1));ta.addEventListener('input',()=>{m.note=ta.value;if(r.classList.contains('need')){r.classList.remove('need');MK.say('')}});
+function mkNotes(focus){mkKeep();const b=MK.notes;b.replaceChildren();MK.marks.forEach((m,i)=>{const r=el('div','mknote');const ta=el('textarea');ta.rows=2;ta.maxLength=600;ta.value=m.note;ta.placeholder='What should change here?';ta.setAttribute('aria-label','Note for mark '+(i+1));ta.addEventListener('input',()=>{m.note=ta.value;mkKeep();if(r.classList.contains('need')){r.classList.remove('need');MK.say('')}});
     const x=mkBtn('✕',()=>{MK.marks.splice(i,1);mkNotes();mkDraw()});x.setAttribute('aria-label','Delete mark '+(i+1));r.append(el('b',null,String(i+1)),ta,x);b.append(r);if(focus===i)setTimeout(()=>{ta.focus({preventScroll:true});r.scrollIntoView({block:'nearest'})},30)});
   if(!MK.marks.length)b.append(el('p','note','No marks yet. Each one gets a number and a note here.'));MK.undo.disabled=!MK.marks.length}
 function mkAdd(m){m.note='';MK.marks.push(m);mkDraw();mkNotes(MK.marks.length-1);MK.say('')}
@@ -1999,16 +2009,16 @@ function mkBuild(){const x=el('div','mkx');x.id='mkx';x.setAttribute('role','dia
   bar.append(g1,g2,el('span','sp'),mkBtn('Close',mkClose));
   const stage=MK.stage=el('div','mkstage'),wrap=MK.wrap=el('div','mkwrap');MK.img=el('img');MK.img.alt='Design to mark up';MK.svg=document.createElementNS('http://www.w3.org/2000/svg','svg');wrap.append(MK.img,MK.svg);stage.append(wrap);
   const side=MK.side=el('div','mkside');const st=el('p','note');st.setAttribute('aria-live','polite');MK.say=t=>{st.textContent=t};
-  const lt=el('label',null,'Name');const ti=el('input');ti.type='text';ti.maxLength=70;ti.value=MK.title;ti.placeholder='e.g. Vegas poster';ti.addEventListener('input',()=>{MK.title=ti.value});lt.append(ti);MK.ti=ti;
-  MK.notes=el('div','mksrc');const le=el('label',null,'Anything else (optional)');const ex=el('textarea');ex.rows=2;ex.maxLength=600;ex.addEventListener('input',()=>{MK.extra=ex.value});le.append(ex);
-  const wl=el('div','mksrc');wl.append(el('p','note','Send to (pick one or more)'));const wr=el('div','mkwho');for(const [k,l] of MK_WHO){const b=mkBtn(l,()=>{MK.who.has(k)?MK.who.delete(k):MK.who.add(k);b.setAttribute('aria-pressed',String(MK.who.has(k)))});b.setAttribute('aria-pressed','false');wr.append(b)}wl.append(wr);
+  const lt=el('label',null,'Name');const ti=el('input');ti.type='text';ti.maxLength=70;ti.value=MK.title;ti.placeholder='e.g. Vegas poster';ti.addEventListener('input',()=>{MK.title=ti.value;mkKeep()});lt.append(ti);MK.ti=ti;
+  MK.notes=el('div','mksrc');const le=el('label',null,'Anything else (optional)');const ex=el('textarea');ex.rows=2;ex.maxLength=600;ex.value=MK.extra;ex.addEventListener('input',()=>{MK.extra=ex.value;mkKeep()});le.append(ex);
+  const wl=el('div','mksrc');wl.append(el('p','note','Send to (pick one or more)'));const wr=el('div','mkwho');for(const [k,l] of MK_WHO){const b=mkBtn(l,()=>{MK.who.has(k)?MK.who.delete(k):MK.who.add(k);mkKeep();b.setAttribute('aria-pressed',String(MK.who.has(k)))});b.setAttribute('aria-pressed',String(MK.who.has(k)));wr.append(b)}wl.append(wr);
   MK.go=mkBtn('Save and send',mkSend,'go');side.append(st,lt,MK.notes,le,wl,MK.go);x.append(bar,stage,side);document.body.append(x);document.body.style.overflow='hidden';mkMode('pin');mkNotes();mkPointer();MK.modes[0].focus()}
 function mkPointer(){const svg=MK.svg;let d=null;const pt=e=>{const r=svg.getBoundingClientRect(),c=v=>Math.min(1,Math.max(0,v));return [c((e.clientX-r.left)/r.width),c((e.clientY-r.top)/r.height)]};
   const box=(a,b)=>({t:'box',x:Math.min(a[0],b[0]),y:Math.min(a[1],b[1]),w:Math.abs(a[0]-b[0]),h:Math.abs(a[1]-b[1])});
   svg.addEventListener('pointerdown',e=>{if(!MK.W||MK.sent||e.button)return;const g=e.target.closest('.bd'),q=pt(e);if(g){d={k:'move',i:+g.dataset.i,a:q,c:[e.clientX,e.clientY],o:JSON.stringify(MK.marks[+g.dataset.i])}}else if(MK.mode==='pin'){d={k:'pin',a:q,c:[e.clientX,e.clientY]};return}else d={k:MK.mode,a:q,c:[e.clientX,e.clientY],p:[q]};e.preventDefault();svg.setPointerCapture(e.pointerId)});
   svg.addEventListener('pointermove',e=>{if(!d||d.k==='pin')return;const q=pt(e);if(d.k==='move'){const m=MK.marks[d.i],o=JSON.parse(d.o),dx=q[0]-d.a[0],dy=q[1]-d.a[1],c=(v,z)=>Math.min(1-(z||0),Math.max(0,v));if(m.t==='draw')m.p=o.p.map(r=>[c(r[0]+dx),c(r[1]+dy)]);else{m.x=c(o.x+dx,o.w);m.y=c(o.y+dy,o.h)}mkDraw()}
     else if(d.k==='box')mkDraw(box(d.a,q));else{d.p.push(q);mkDraw({t:'draw',p:d.p})}});
-  svg.addEventListener('pointerup',e=>{if(!d)return;const q=pt(e),far=Math.hypot(e.clientX-d.c[0],e.clientY-d.c[1]),t=d;d=null;if(t.k==='move'){if(far<5)mkNotes(t.i);return}
+  svg.addEventListener('pointerup',e=>{if(!d)return;const q=pt(e),far=Math.hypot(e.clientX-d.c[0],e.clientY-d.c[1]),t=d;d=null;if(t.k==='move'){mkKeep();if(far<5)mkNotes(t.i);return}
     if(t.k==='pin'){if(far<10)mkAdd({t:'pin',x:q[0],y:q[1]});return}if(far<8&&(t.p.length<8||t.k==='box')){mkAdd({t:'pin',x:t.a[0],y:t.a[1]});return}
     mkAdd(t.k==='box'?box(t.a,q):{t:'draw',p:t.p.filter((r,i)=>i%2===0||i===t.p.length-1)})});
   svg.addEventListener('pointercancel',()=>{d=null;mkDraw()})}
@@ -2025,14 +2035,14 @@ async function mkSend(){const m=MK;if(!m.W)return;if(!m.marks.length){m.say('Mar
   const bad=m.marks.findIndex(q=>!q.note.trim());if(bad>=0){const r=m.notes.children[bad];r.classList.add('need');r.querySelector('textarea').focus();m.say('Write a note for mark '+(bad+1)+', or delete it.');return}
   if(!m.title.trim()){m.say('Give it a short name first.');m.ti.focus();return}if(!m.who.size){m.say('Pick who should make the change.');return}
   m.go.disabled=true;const title=m.title.trim().replace(/[\r\n·#]+/g,' '),dir=m.dir||(m.dir='reports/assets/markups/'+prStamp().slice(0,16).replace(/[T:]/g,'-')+'_'+mkSlug(title));
-  const to=[...m.who],names=to.map(k=>MK_WHO.find(q=>q[0]===k)[1]).join(', ');m.done=m.done||new Set();const step=async(k,label,f)=>{if(m.done.has(k))return;m.say(label);await f();m.done.add(k)};
+  const to=[...m.who],names=to.map(k=>MK_WHO.find(q=>q[0]===k)[1]).join(', ');m.done=m.done||new Set();const step=async(k,label,f)=>{if(m.done.has(k))return;m.say(label);await f();m.done.add(k);mkKeep()};
   try{const jpg=await mkRender();let orig=m.path;if(m.file){const ext=/png/.test(m.file.type)?'.png':/webp/.test(m.file.type)?'.webp':'.jpg';orig=dir+'/original'+ext;await step('orig','Saving the original…',()=>putBinary(orig,m.file,'[kevin-markup] '+title+': original'))}
     const o={title,dir,orig,extra:m.extra.trim(),marks:m.marks.map(q=>({...q,where:mkWhere(q)}))};
     m.say('Saving the marked picture…');await putBinary(dir+'/marked.jpg',jpg,'[kevin-markup] '+title+': marked picture');
     const md='# Markup: '+title+'\n\nFrom Kevin, '+prStamp().slice(0,16).replace('T',' ')+' (Reactor Core). Sent to: '+names+'.\n\n![Marked picture](marked.jpg)\n\nOriginal: `'+orig+'`\n\n'+o.marks.map((q,i)=>(i+1)+'. **'+q.note.trim().replace(/\s+/g,' ')+'**: '+q.where).join('\n')+(o.extra?'\n\nAlso: '+o.extra:'')+'\n';
     m.say('Saving the notes…');await putBinary(dir+'/notes.md',new Blob([md]),'[kevin-markup] '+title+': '+o.marks.length+' note'+(o.marks.length>1?'s':'')+' for '+names);
     for(const k of to)await step('to-'+k,'Sending to '+k+'…',()=>k==='Art'?addArtSave('Fixed: '+title,{folder:dir,names:['fixed.png']}):k==='Claude'?sendToClaude('Markup: '+title,mkText(k,o)):sendToAgent(k,'Markup: '+title,mkText(k,o)));
-    m.sent=o;m.undo.disabled=true;mkSentView(to,o,jpg);setTimeout(()=>refresh(false),1500)}
+    m.sent=o;m.undo.disabled=true;clearTimeout(mkSaveT);store.del(MK_DRAFT);idb.set('mkdraft',null);store.set(MK_SENT,[{o,to,at:Date.now()},...store.get(MK_SENT,[])].slice(0,6));mkSentView(to,o,jpg);setTimeout(()=>refresh(false),1500)}
   catch(e){m.go.disabled=false;m.say('Stopped: '+(e.message==='nowrite'?'your token is read-only.':e.message+'.')+' Your marks are still here; press Save and send to continue.')}}
 function mkSentView(to,o,jpg){const s=MK.side;const st=el('p','note');st.setAttribute('aria-live','polite');const copy=async(t,msg)=>{try{await navigator.clipboard.writeText(t);st.textContent=msg}catch{const ta=el('textarea');ta.value=t;s.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch{}ta.remove();st.textContent=ok?msg:'Copying was blocked by the browser.'}};
   const save=(u,n)=>{const a=el('a');a.href=u;a.download=n;document.body.append(a);a.click();a.remove();st.textContent='Downloaded '+n+'.'};const ju=URL.createObjectURL(jpg),sl=mkSlug(o.title),ox=(o.orig.match(/\.\w+$/)||['.png'])[0];
@@ -2041,18 +2051,20 @@ function mkSentView(to,o,jpg){const s=MK.side;const st=el('p','note');st.setAttr
     if(k==='Art'){c.append(el('p','note','The art chat can\'t open the hub. Attach both pictures in this order, then paste the text.'));g.append(mkBtn('1. Clean picture',()=>save(MK.url,sl+'-1-clean'+ox)),mkBtn('2. Marked picture',()=>save(ju,sl+'-2-marked.jpg')),mkBtn('3. Copy text',()=>copy(mkText(k,o),'Text copied. Paste it in the art chat.'),'go'));c.append(g,el('p','note','When the fixed picture comes back, save it under Save art to the hub. It is already on the list.'))}
     else{c.append(el('p','note','The notes are in its hub inbox. Paste this short message so it looks, or paste the full text.'));g.append(mkBtn('Copy message',()=>copy('Check the hub. New markup from me in '+(k==='R2'?'INBOX-R2.md':k==='Claude'?'INBOX-CLAUDE.md':'inbox/'+k+'.md')+': '+o.title,'Copied. Paste it in the '+k+' chat.'),'go'),mkBtn('Copy full text',()=>copy(mkText(k,o),'Full text copied.')));c.append(g)}s.append(c)}
   s.append(mkBtn('Finish',mkClose));s.scrollTop=0}
-async function mkFind(q,ul,st){if(!mkTree){st.textContent='Reading the hub…';const t=await gh('/git/trees/main?recursive=1');mkTree=(t.tree||[]).filter(f=>f.type==='blob'&&/\.(png|jpe?g|webp)$/i.test(f.path)&&!/^archive\//.test(f.path)).map(f=>f.path).sort((a,b)=>{const d=p=>(p.match(/20\d\d-\d\d-\d\d/)||[''])[0];return d(b).localeCompare(d(a))||a.localeCompare(b)})}
+async function mkFind(q,ul,st){if(!mkTree||mkTreeAt!==hubHead){st.textContent='Reading the hub…';mkTreeAt=hubHead;const t=await gh('/git/trees/main?recursive=1');mkTree=(t.tree||[]).filter(f=>f.type==='blob'&&/\.(png|jpe?g|webp)$/i.test(f.path)&&!/^(archive|collections\/thumbs)\//.test(f.path)).map(f=>f.path).sort((a,b)=>{const d=p=>(p.match(/20\d\d-\d\d-\d\d/)||[''])[0];return d(b).localeCompare(d(a))||a.localeCompare(b)})}
   const w=q.toLowerCase().split(/\s+/).filter(Boolean),hit=mkTree.filter(p=>w.every(x=>p.toLowerCase().includes(x)));ul.replaceChildren();for(const p of hit.slice(0,40)){const n=p.split('/').pop(),b=mkBtn('',()=>mkOpen({path:p,title:n.replace(/\.\w+$/,'').replace(/[-_]+/g,' ')}));b.append(document.createTextNode(n),el('small',null,p.split('/').slice(0,-1).join('/').replace(/^reports\/assets\//,'')));const li=el('li');li.append(b);ul.append(li)}
   st.textContent=hit.length?(hit.length>40?'Newest 40 of '+hit.length+'. Type more to narrow it.':hit.length+' found.'):'Nothing found. Try yuki, poster, mockup or hoodie.'}
-let mkKey='';
+let mkKey='',mkAsk=null;
 function renderMarkup(force){const box=document.getElementById('mksrc');if(!box||!DATA)return;const P=((DATA.products||{}).products||[]).filter(p=>p.thumb);const key=P.map(p=>p.id+p.thumb).join('|');if(!force&&key===mkKey)return;mkKey=key;box.replaceChildren();
-  if(MK&&!MK.sent&&document.getElementById('mkx')){const r=el('div','artrow');r.append(mkBtn('Continue: '+(MK.title||'your markup')+' ('+MK.marks.length+')',mkResume,'go'),el('span','note','You closed this before sending it.'));box.append(r)}
+  const w=mkWaiting();if(w){const r=el('div','mkout');r.append(el('h4',null,mkAsk?'You have unsent marks on another picture':'Unsent marks'),el('p','note',(w.title||'Untitled')+' · '+w.n+' mark'+(w.n===1?'':'s')));const g=el('div','artrow');g.append(mkBtn('Continue',()=>{mkAsk=null;mkResumeAny()},'go'));if(mkAsk){const n=mkAsk.src;g.append(mkBtn('Delete them and start '+(n.title||'the new one'),()=>{mkDrop();mkOpen({...n,force:true})}),mkBtn('Cancel',()=>{mkAsk=null;renderMarkup(true)}))}else g.append(mkBtn('Delete',()=>{mkDrop();renderMarkup(true)}));r.append(g);box.append(r)}
   const pick=el('input');pick.type='file';pick.accept='image/png,image/jpeg,image/webp';pick.hidden=true;const use=f=>{if(f&&/^image\/(png|jpeg|webp)$/.test(f.type))mkOpen({file:f,title:/^image\.|^IMG|^ChatGPT/i.test(f.name)?'':f.name.replace(/\.\w+$/,'').replace(/[-_]+/g,' ')});else st.textContent='Use a PNG, JPG or WebP picture.'};pick.addEventListener('change',()=>{use(pick.files[0]);pick.value=''});
   const drop=el('div','artdrop','Drop a picture here, tap to pick one, or paste a copied image');drop.tabIndex=0;drop.setAttribute('role','button');drop.addEventListener('click',()=>pick.click());drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick.click()}});
   drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over')});drop.addEventListener('dragleave',()=>drop.classList.remove('over'));drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');use(e.dataTransfer.files[0])});drop.addEventListener('paste',e=>{const f=[...(e.clipboardData||{}).files||[]][0];if(f){e.preventDefault();use(f)}});
   const st=el('p','note');st.setAttribute('aria-live','polite');box.append(drop,pick);
-  if(P.length){box.append(el('p','note','Or start from a design:'));const r=el('div','mkpicks');for(const p of P){const b=mkBtn('',()=>mkOpen({path:p.thumb,title:p.name}));const t=el('span');ghBlobUrl(p.thumb).then(u=>{t.style.backgroundImage='url("'+u+'")'}).catch(()=>{});b.append(t,el('em',null,p.name));r.append(b)}box.append(r)}
-  const d=el('details');d.append(el('summary',null,'Find any picture in the hub (mockups, layouts, posters)'));const f=el('div','mkfind'),i=el('input');i.type='search';i.placeholder='poster r3, hoodie mockup, yuki…';i.setAttribute('aria-label','Find a picture in the hub');const ul=el('ul','mklist');f.append(i,st,ul);d.append(f);let tm;const run=()=>mkFind(i.value,ul,st).catch(e=>{st.textContent='Could not read the hub ('+e.message+').'});i.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(run,200)});d.addEventListener('toggle',()=>{if(d.open)run()});box.append(d)}
+  if(P.length){box.append(el('p','note','Or start from a design:'));const r=el('div','mkpicks');for(const p of P){const b=mkBtn('',()=>mkOpen({path:p.thumb,title:p.name}));const t=el('span');ghThumb(p.thumb).then(u=>{t.style.backgroundImage='url("'+u+'")'}).catch(()=>{});b.append(t,el('em',null,p.name));r.append(b)}box.append(r)}
+  const d=el('details');d.append(el('summary',null,'Find any picture in the hub (mockups, layouts, posters)'));const f=el('div','mkfind'),i=el('input');i.type='search';i.placeholder='poster r3, hoodie mockup, yuki…';i.setAttribute('aria-label','Find a picture in the hub');const ul=el('ul','mklist');f.append(i,st,ul);d.append(f);let tm;const run=()=>mkFind(i.value,ul,st).catch(e=>{st.textContent='Could not read the hub ('+e.message+').'});i.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(run,200)});d.addEventListener('toggle',()=>{if(d.open)run()});box.append(d);
+  const S=store.get(MK_SENT,[]);if(S.length){const h=el('details');h.append(el('summary',null,'Sent markups ('+S.length+' on this device)'));const l=el('ul','mklist');for(const q of S){const b=mkBtn('',()=>mkReopen(q));b.append(document.createTextNode(q.o.title+' · '+q.o.marks.length+' note'+(q.o.marks.length===1?'':'s')),el('small',null,'To '+q.to.map(k=>MK_WHO.find(z=>z[0]===k)[1]).join(', ')+' · '+agoAt(q.at)));const li=el('li');li.append(b);l.append(li)}h.append(l);box.append(h)}}
+async function mkReopen(q){if(mkWaiting()){mkOpen({title:q.o.title,path:q.o.orig});return}mkOpen({title:q.o.title,path:q.o.orig,force:true});MK.marks=q.o.marks;MK.sent=q.o;MK.undo.disabled=true;mkDraw();try{const u=await ghBlobUrl(q.o.dir+'/marked.jpg');mkSentView(q.to,q.o,await (await fetch(u)).blob())}catch(e){MK.say('Could not load the marked picture ('+e.message+').')}}
 
 // ===== Collection picker (Kevin, Dec 15): Kevin taps the art he wants; "Lock in" saves the picks to the hub as a [kevin-picked] commit and Claude starts the project. =====
 let pkSel=null,pkFilter='all',pkKey='',pkEditing=false,pkShowAll=false;
@@ -2078,16 +2090,16 @@ function renderPicker(){const sec=document.getElementById('pickp');if(!sec||!DAT
   fb.hidden=collapsed;let tg=document.getElementById('pkshow');if(!tg){tg=el('button','chip');tg.id='pkshow';tg.type='button';tg.addEventListener('click',()=>{pkShowAll=!pkShowAll;pkKey='';renderPicker()});fb.after(tg)}tg.hidden=!locked;tg.textContent=collapsed?'Show all '+C.arts.length+' designs':'Show only my picks';
   const vis=collapsed?C.arts.filter(a=>pkSel.set.has(a.id)):C.arts.filter(a=>pkFilter==='all'||(pkFilter==='claude'?a.verdict==='keep':a.format===pkFilter));
   for(const a of vis){const on=pkSel.set.has(a.id);const t=el('div','pkt f-'+(a.format||'square')+(a.format==='panoramic'?' pano':'')+(on?' on':'')+' v-'+(a.verdict||''));
-    t.setAttribute('role','checkbox');t.setAttribute('aria-checked',String(on));t.tabIndex=0;t.title=a.title;
+    if(!locked){t.setAttribute('role','checkbox');t.setAttribute('aria-checked',String(on));t.tabIndex=0}t.title=a.title;
     const im=el('div','pkim');const ck=el('span','pkchk','✓');ck.setAttribute('aria-hidden','true');const z=el('button','pkzoom','🔍');z.type='button';z.setAttribute('aria-label','See '+a.title+' big');
     z.addEventListener('click',e=>{e.stopPropagation();pkOpen(a)});im.append(ck,z);
-    ghBlobUrl(a.file).then(u=>{const i=new Image();i.alt='';i.decoding='async';i.loading='lazy';i.src=u;im.prepend(i)}).catch(()=>{});
+    ghThumb(a.file).then(u=>{const i=new Image();i.alt='';i.decoding='async';i.loading='lazy';i.src=u;im.prepend(i)}).catch(()=>{});
     const meta=el('div','pkmeta');meta.append(el('span',null,a.format||''));if(a.verdict)meta.append(el('span','v-'+a.verdict,PKV[a.verdict]||a.verdict));
     t.append(im,el('div','pkn',a.title),meta);if(a.note)t.append(el('div','pknote-c',a.note));
     const tog=()=>{if(locked)return;pkSel.set.has(a.id)?pkSel.set.delete(a.id):pkSel.set.add(a.id);pkSave(C);pkKey='';renderPicker()};
     t.addEventListener('click',tog);t.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tog()}});g.append(t)}
   const n=pkSel.set.size,tgt=C.target||6;
-  document.getElementById('pkcount').textContent=n+' picked'+(tgt?' · aim for '+tgt:'')+(locked?' · locked in':'');
+  document.getElementById('pkcount').textContent=n+' picked'+(tgt&&!locked?' · aim for '+tgt:'')+(locked?' · locked in':'');
   const go=document.getElementById('pkgo'),st=document.getElementById('pkst'),note=document.getElementById('pknote');
   note.disabled=locked;
   if(locked){const when=C.picks.at?new Date(C.picks.at).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
@@ -2163,15 +2175,15 @@ function renderReady(){if(!DATA)return;readyAlerts();alertButton();const items=D
     ed.addEventListener('click',()=>{const t=document.getElementById('mtext');t.value=it.text;const f=document.getElementById('mform');f.dataset.raw=it.raw;f.dataset.title=it.title;t.focus();t.scrollIntoView({block:'center'})});
     row.append(go,ed,st);d.append(row);box.append(d)}}
 document.getElementById('mform').addEventListener('submit',async e=>{e.preventDefault();const t=document.getElementById('mtext'),n=document.getElementById('mnote'),b=document.getElementById('msend');const v=t.value.trim();if(!v){n.textContent='Write a message first.';return}
-  b.disabled=true;n.textContent='Sending…';const f=document.getElementById('mform');const to=(document.getElementById('mto')||{}).value||'R2';try{if(to==='R2')await sendToInbox(f.dataset.title||v.split('\n')[0],v,'[kevin-msg]',f.dataset.raw||null);else await sendToAgent(to,v.split('\n')[0],v);delete f.dataset.raw;delete f.dataset.title;t.value='';n.textContent='Sent to '+to+'\'s hub inbox.'+(to==='Claude'?'':' Now tell '+to+': check the hub.');setTimeout(()=>refresh(false),1500)}
-  catch(err){n.textContent=err.message==='nowrite'?'Your token is read-only. See "Enable check-offs" above.':'Could not send ('+err.message+'). Try again.'}finally{b.disabled=false}});
+  b.disabled=true;n.textContent='Sending…';const f=document.getElementById('mform');const to=(document.getElementById('mto')||{}).value||'R2';try{if(to==='R2')await sendToInbox(f.dataset.title||v.split('\n')[0],v,'[kevin-msg]',f.dataset.raw||null);else await sendToAgent(to,v.split('\n')[0],v);delete f.dataset.raw;delete f.dataset.title;t.value='';n.textContent='Sent to '+to+'\'s hub inbox.'+' Now tell '+to+': check the hub.';setTimeout(()=>refresh(false),1500)}
+  catch(err){n.textContent=err.message==='nowrite'?'Your token is read-only. Use Remove token at the bottom of the Hub tab and paste one with Contents: Read and write.':'Could not send ('+err.message+'). Try again.'}finally{b.disabled=false}});
 
 document.getElementById('pair').addEventListener('click',async()=>{
   if(!token)return;const box=el('div','pairbox');const inn=el('div','in');const qr=el('div','qr');
   inn.append(el('b',null,'Pair your phone'),el('p',null,'Open your phone camera, point it at this code, and tap the link. Your phone opens the Wire already signed in. Close this as soon as you are done; anyone who sees the code can use your token.'),qr);
   const close=el('button',null,'Done, close');close.type='button';close.addEventListener('click',()=>box.remove());inn.append(close);box.append(inn);box.addEventListener('click',e=>{if(e.target===box)box.remove()});document.body.append(box);
   const url=location.origin+location.pathname+'#t='+token;
-  try{if(!window.QRCode)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=res;sc.onerror=rej;document.head.append(sc)});
+  try{if(!window.QRCode)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='qrcode.min.js';sc.onload=res;sc.onerror=rej;document.head.append(sc)});
     new QRCode(qr,{text:url,width:240,height:240,correctLevel:QRCode.CorrectLevel.M});setTimeout(()=>{if(document.body.contains(box))box.remove()},120000)}
   catch{qr.replaceWith(el('p',null,'The QR tool could not load. Check your internet connection and try again.'))}
 });
@@ -2212,7 +2224,14 @@ function announce(prevHead) {
     if ('Notification' in window && Notification.permission === 'granted') { const opt = { body: lines.join('\n').slice(0, 300), tag: 'wire-news', renotify: true, icon: 'icon-192.png' };
       navigator.serviceWorker && navigator.serviceWorker.getRegistration ? navigator.serviceWorker.getRegistration().then(reg => reg ? reg.showNotification('Reactor Core: work finished', opt) : new Notification('Reactor Core: work finished', opt)).catch(() => {}) : new Notification('Reactor Core: work finished', opt); }
   } catch {} }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && token) quickCheck(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && token) { quickCheck(); checkBuild(); } });
+// A page left open never picked up new versions. Offer the update; never reload by itself while Kevin is working.
+let buildAt = Date.now();
+async function checkBuild() { if (Date.now() - buildAt < 300000 || document.getElementById('updbar')) return; buildAt = Date.now();
+  try { const t = await (await fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' })).text(); const m = t.match(/WIRE_BUILD='(\d+)'/); if (!m || m[1] <= WIRE_BUILD) return;
+    const b = el('div', 'newsbar'); b.id = 'updbar'; b.setAttribute('role', 'status'); b.append(el('b', null, 'New version ready'), el('div', null, 'Your unsent marks are kept.')); const u = el('button', null, 'Update now'); u.type = 'button'; u.addEventListener('click', () => location.replace(location.pathname + '?v=' + m[1])); const l = el('button', null, 'Later'); l.type = 'button'; l.addEventListener('click', () => b.remove()); b.append(u, l); document.body.append(b);
+  } catch {} }
+setInterval(checkBuild, 600000);
 </script>
 <script>
 // ===== Kortana skin layout: header, needs-me strip, two columns, info pops, feed avatars =====
